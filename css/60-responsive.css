@@ -42,6 +42,16 @@
     padding: 20px 18px;
   }
 
+  [data-ws-plugin-part="atelier-home-theme.drawer-toggle"] {
+    left: 16px;
+    top: 17px;
+  }
+
+  [data-ws-plugin-part="atelier-home-theme.drawer-panel"],
+  :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] {
+    width: min(276px, 82vw);
+  }
+
   [data-ws-plugin-part="atelier-home-theme.theme-dock"] {
     right: 12px;
     bottom: 12px;

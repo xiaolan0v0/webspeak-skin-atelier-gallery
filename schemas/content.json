@@ -5,6 +5,9 @@
       "messages": {
         "homeThemeComponentName": "浮岛画廊配色切换",
         "homeThemeAccessibleName": "切换首页配色",
+        "drawerTitle": "菜单",
+        "drawerToggleLabel": "打开菜单",
+        "drawerCloseLabel": "关闭菜单",
         "voiceComponentName": "浮岛画廊工作台",
         "voiceAccessibleName": "浮岛画廊语音工作台",
         "onlineBadge": "在线",
@@ -30,6 +33,9 @@
       "messages": {
         "homeThemeComponentName": "Atelier Theme Switcher",
         "homeThemeAccessibleName": "Switch homepage theme",
+        "drawerTitle": "Menu",
+        "drawerToggleLabel": "Open menu",
+        "drawerCloseLabel": "Close menu",
         "voiceComponentName": "Atelier Gallery Workspace",
         "voiceAccessibleName": "Atelier Voice Workspace",
         "onlineBadge": "Online",
