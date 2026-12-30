@@ -43,7 +43,8 @@
   }
 
   [data-ws-plugin-part="atelier-home-theme.drawer-toggle"] {
-    left: 16px;
+    right: 16px;
+    left: auto;
     top: 17px;
   }
 

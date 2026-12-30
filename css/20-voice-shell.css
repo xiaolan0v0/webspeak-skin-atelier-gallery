@@ -50,7 +50,7 @@
 
 [data-ws-plugin-part="atelier-voice.side-brand"] {
   flex: 0 0 auto;
-  padding: 15px 15px 10px;
+  padding: 44px 14px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -125,12 +125,50 @@
   display: inline-block;
 }
 
+[data-ws-plugin-part="atelier-voice.side-brand-right"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
 [data-ws-plugin-part="atelier-voice.server-switcher"] {
-  padding: 0 12px 4px;
+  padding: 0;
+  flex: 0 0 auto;
 }
 
 [data-ws-plugin-part="atelier-voice.server-switcher"]:empty {
   display: none;
+}
+
+[data-ws-plugin-part="atelier-voice.server-switcher"] button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  border: 1px solid var(--skin-line);
+  background: var(--skin-subtle);
+  color: var(--skin-ink);
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.server-switcher"] button:hover {
+  border-color: var(--skin-accent-line);
+  background: var(--skin-hover);
+  color: var(--skin-accent);
+}
+
+/* De-teal default letter avatars in channel tree */
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.member-row.avatar"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] .ws-voice-channel-member-avatar {
+  background: var(--skin-accent-soft) !important;
+  background-image: none !important;
+  color: var(--skin-accent) !important;
+  border: 1px solid var(--skin-accent-line);
+  overflow: hidden;
 }
 
 [data-ws-plugin-part="atelier-voice.connection-status"] [data-ws-part="voice.connection-status"] {

@@ -328,16 +328,22 @@
                         ]
                       },
                       {
-                        "tag": "span",
-                        "part": "live-pill",
+                        "tag": "div",
+                        "part": "side-brand-right",
                         "children": [
-                          { "tag": "span", "part": "live-dot", "attributes": { "aria-hidden": "true" } },
-                          { "text": "{{skin.messages.onlineBadge}}" }
+                          {
+                            "tag": "span",
+                            "part": "live-pill",
+                            "children": [
+                              { "tag": "span", "part": "live-dot", "attributes": { "aria-hidden": "true" } },
+                              { "text": "{{skin.messages.onlineBadge}}" }
+                            ]
+                          },
+                          { "widget": "voice.server-switcher", "part": "server-switcher" }
                         ]
                       }
                     ]
                   },
-                  { "widget": "voice.server-switcher", "part": "server-switcher" },
                   { "widget": "voice.connection-status", "part": "connection-status" },
                   {
                     "tag": "div",

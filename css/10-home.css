@@ -1,6 +1,6 @@
 /* ============================================================================
-   1. MINIMAL NATIVE HOME — Centered Join Card, Left Drawer, Unified Dropdown
-   Preserves WebSpeak's native homepage logic & copy without replacing `home`.
+   1. MINIMAL NATIVE HOME — Centered Join Card, Right Drawer (All Tools),
+      Unified "高级选项" / "Advanced options" Dropdown
    ============================================================================ */
 [data-ws-part="home"] {
   background: var(--skin-bg-backdrop) !important;
@@ -28,7 +28,7 @@
   padding: 20px 0 28px !important;
 }
 
-/* Header: ONLY left drawer toggle + WebSpeak wordmark; ONLY skin + language on right */
+/* Header: ONLY pure WebSpeak wordmark at top-left; ONLY right drawer toggle at top-right */
 [data-ws-part="home.header"] {
   color: var(--skin-ink);
   min-height: 70px;
@@ -43,7 +43,7 @@
 }
 
 [data-ws-part="home.brand"] {
-  padding-left: 46px;
+  padding-left: 0;
   display: inline-flex;
   align-items: center;
 }
@@ -55,26 +55,28 @@
   letter-spacing: -0.02em;
 }
 
-/* Hide all other topbar controls while left drawer is closed */
+/* Hide ALL 9 topbar controls while right drawer is closed */
 [data-ws-part="home.header-tools"] > .header-note,
 [data-ws-part="home.header-tools"] > .github-button,
 [data-ws-part="home.header-tools"] > .qq-button,
 [data-ws-part="home.header-tools"] > .bilibili-button,
 [data-ws-part="home.header-tools"] > .version-badge,
 [data-ws-part="home.header-tools"] > .changelog-button,
-[data-ws-part="home.header-tools"] > .guide-button {
+[data-ws-part="home.header-tools"] > .guide-button,
+[data-ws-part="home.header-tools"] > .join-skin-switcher,
+[data-ws-part="home.header-tools"] > .join-language-switcher {
   display: none !important;
 }
 
 [data-ws-part="home.header"] [data-ws-part="skin.trigger"],
 [data-ws-part="home.header"] [data-ws-part="language.trigger"],
 [data-ws-part="home.header"] [data-ws-part="control"] {
-  border-radius: 999px;
+  border-radius: 12px;
   border: 1px solid var(--skin-line);
-  background: var(--skin-island-center);
+  background: var(--skin-subtle);
   color: var(--skin-ink);
   font-family: var(--skin-font-sans);
-  box-shadow: var(--skin-island-highlight);
+  box-shadow: none;
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
@@ -86,10 +88,11 @@
   color: var(--skin-accent);
 }
 
-/* Left-Header Drawer Toggle Button */
+/* Top-Right Drawer Toggle Button */
 [data-ws-plugin-part="atelier-home-theme.drawer-toggle"] {
   position: fixed;
-  left: max(32px, calc(50vw - 620px));
+  right: max(32px, calc(50vw - 620px));
+  left: auto;
   top: 19px;
   width: 34px;
   height: 34px;
@@ -112,7 +115,7 @@
   color: var(--skin-accent);
 }
 
-/* Left Slide-Out Drawer Backdrop & Surface */
+/* Right Slide-Out Drawer Backdrop & Surface */
 [data-ws-plugin-part="atelier-home-theme.drawer-backdrop"] {
   position: fixed;
   inset: 0;
@@ -124,12 +127,14 @@
 
 [data-ws-plugin-part="atelier-home-theme.drawer-panel"] {
   position: fixed;
-  left: 0;
+  right: 0;
+  left: auto;
   top: 0;
   bottom: 0;
   width: 276px;
   background: var(--skin-popover-bg);
-  border-right: 1px solid var(--skin-island-border);
+  border-left: 1px solid var(--skin-island-border);
+  border-right: 0;
   box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow);
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
@@ -176,7 +181,7 @@
   color: var(--skin-accent);
 }
 
-/* Move the 7 tucked header items cleanly into the open left drawer */
+/* Move ALL 9 header items cleanly into the open right drawer */
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header"] {
   z-index: 62 !important;
   pointer-events: none !important;
@@ -192,7 +197,8 @@
 
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] {
   position: fixed !important;
-  left: 0 !important;
+  right: 0 !important;
+  left: auto !important;
   top: 64px !important;
   bottom: 0 !important;
   width: 276px !important;
@@ -209,6 +215,7 @@
   flex-wrap: nowrap !important;
   gap: 8px !important;
   overflow-y: auto !important;
+  overflow-x: visible !important;
   z-index: 63 !important;
   pointer-events: auto !important;
   background: transparent !important;
@@ -217,7 +224,45 @@
 
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-skin-switcher,
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-language-switcher {
-  display: none !important;
+  display: block !important;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-skin-switcher {
+  order: -2;
+}
+
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-language-switcher {
+  order: -1;
+}
+
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-skin-switcher [data-ws-part="skin.trigger"],
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-language-switcher [data-ws-part="language.trigger"] {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px;
+  border: 1px solid var(--skin-line);
+  background: var(--skin-subtle);
+  color: var(--skin-ink);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="skin.menu"],
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="language.menu"] {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 244px !important;
+  z-index: 80 !important;
 }
 
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .header-note,
@@ -284,6 +329,8 @@
 /* Native Join Card — Centered Frosted Glass Island */
 [data-ws-part="home.join-card"] {
   width: 100%;
+  max-height: none !important;
+  overflow: visible !important;
   box-sizing: border-box;
   background: var(--skin-island-center);
   border: 1px solid var(--skin-island-border);
@@ -307,44 +354,107 @@
   color: var(--skin-muted);
 }
 
-/* Unified Collapsible Dropdown for Target Channel + Device Identity Options
-   + Conditional Yellow Warning Text */
+/* Inline "高级" / "Advanced" button beside nickname input.
+   In open mode: server address stays visible; port, password, target channel,
+   device identity controls, and yellow warning all live inside "高级". */
+[data-ws-part="home.server-target"] {
+  display: contents !important;
+}
+
 [data-ws-part="home.form"] {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 96px !important;
+  column-gap: 8px !important;
+  row-gap: 0 !important;
+  align-items: start;
   color: var(--skin-ink);
 }
 
+:root[lang^="zh"] [data-ws-part="home.form"] {
+  grid-template-columns: minmax(0, 1fr) 76px !important;
+}
+
 [data-ws-part="home.form"] > * {
+  grid-column: 1 / -1;
+  order: 3;
+}
+
+/* Server address stays visible at top in open mode */
+[data-ws-part="home.server-target"] > label[for="server-address"] {
+  grid-column: 1 / -1;
   order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+/* Server port is tucked inside "高级" */
+[data-ws-part="home.server-target"] > label[for="server-port"] {
+  grid-column: 1 / -1;
+  order: 11;
+  display: none !important;
+}
+
+/* Nickname label + input + inline "高级" button on the exact same row */
+[data-ws-part="home.form"] > label[for="nickname"] {
+  grid-column: 1 / -1;
+  order: 8;
+  margin: 0 0 6px;
+}
+
+[data-ws-part="home.form"] > label[for="nickname"] + [data-ws-part="home.field"] {
+  grid-column: 1 / 2;
+  order: 9;
+  height: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  margin: 0;
 }
 
 [data-ws-part="home.form"] > [data-ws-part="home.identity"] {
-  order: 10;
+  grid-column: 2 / 3;
+  order: 9;
   width: 100%;
-  margin-top: 14px;
-  border-top: 0;
-  padding-top: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 [data-ws-part="home.form"] > [data-ws-part="home.identity"] > summary {
   list-style: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 11px;
   box-sizing: border-box;
-  padding: 10px 13px;
   border-radius: 12px;
-  border: 1px solid var(--skin-line);
+  border: 1px solid var(--skin-line-strong);
   background: var(--skin-subtle);
   color: var(--skin-ink);
-  font-size: 12.5px;
+  font-size: 0;
   font-weight: 600;
   cursor: pointer;
   user-select: none;
+  white-space: nowrap;
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+[data-ws-part="home.form"] > [data-ws-part="home.identity"] > summary::before {
+  content: "Advanced";
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+:root[lang^="zh"] [data-ws-part="home.form"] > [data-ws-part="home.identity"] > summary::before {
+  content: "高级";
 }
 
 [data-ws-part="home.form"] > [data-ws-part="home.identity"] > summary::-webkit-details-marker {
@@ -353,25 +463,13 @@
 
 [data-ws-part="home.form"] > [data-ws-part="home.identity"] > summary::after {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-right: 1.8px solid currentColor;
   border-bottom: 1.8px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
-  opacity: 0.7;
+  transform: rotate(45deg) translateY(-1px);
+  opacity: 0.72;
   transition: transform 140ms ease;
-}
-
-[data-ws-part="home.form"] > [data-ws-part="home.identity"][open] > summary {
-  border-color: var(--skin-accent-line);
-  background: var(--skin-accent-soft);
-  color: var(--skin-accent);
-  border-radius: 12px 12px 0 0;
-  border-bottom-color: transparent;
-}
-
-[data-ws-part="home.form"] > [data-ws-part="home.identity"][open] > summary::after {
-  transform: rotate(-135deg) translateY(-1px);
 }
 
 [data-ws-part="home.form"] > [data-ws-part="home.identity"] > summary:hover {
@@ -379,29 +477,167 @@
   color: var(--skin-accent);
 }
 
-[data-ws-part="home.form"] > [data-ws-part="home.identity"][open] .identity-controls {
-  padding: 12px 13px 10px;
-  border: 1px solid var(--skin-line);
-  border-top: 0;
-  border-bottom: 0;
-  background: var(--skin-subtle);
-  margin-top: 0;
+/* Expanded state: zero shift on nickname input & button */
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="nickname"] + [data-ws-part="home.field"] {
+  grid-column: 1 / -1;
+  margin-right: 104px;
 }
 
-/* Collapse Target Channel & Yellow Warning until dropdown is open */
-[data-ws-part="home.form"] > label[for="channel"] {
-  order: 11;
+:root[lang^="zh"] [data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="nickname"] + [data-ws-part="home.field"] {
+  margin-right: 84px;
+}
+
+[data-ws-part="home.form"] > [data-ws-part="home.identity"][open] {
+  grid-column: 1 / -1;
+  order: 10;
+  width: 100%;
+  margin-top: -44px;
+  pointer-events: none;
+}
+
+[data-ws-part="home.form"] > [data-ws-part="home.identity"][open] > summary {
+  pointer-events: auto;
+  position: relative;
+  z-index: 3;
+  margin-left: auto;
+  width: 96px;
+  border-radius: 12px;
+  border-color: var(--skin-accent-line);
+  background: var(--skin-accent-soft);
+  color: var(--skin-accent);
+  margin-bottom: 0;
+}
+
+:root[lang^="zh"] [data-ws-part="home.form"] > [data-ws-part="home.identity"][open] > summary {
+  width: 76px;
+}
+
+[data-ws-part="home.form"] > [data-ws-part="home.identity"][open] > summary::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+
+[data-ws-part="home.form"] > [data-ws-part="home.identity"][open] .identity-controls {
+  pointer-events: auto;
+  margin-top: 12px;
+  padding: 12px 13px 10px;
+  border: 1px solid var(--skin-line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--skin-subtle);
+}
+
+/* Tucked items: Port, Server Password, Target Channel, Yellow Warning */
+[data-ws-part="home.form"] > label[for="server-password"] {
+  order: 12;
   display: none !important;
-  margin-top: 0;
+}
+
+[data-ws-part="home.form"] > label[for="server-password"] + [data-ws-part="home.field"] {
+  order: 13;
+  display: none !important;
+}
+
+[data-ws-part="home.form"] > label[for="channel"] {
+  order: 14;
+  display: none !important;
+}
+
+[data-ws-part="home.form"] > label[for="channel"] + [data-ws-part="home.field"] {
+  order: 15;
+  display: none !important;
+}
+
+[data-ws-part="home.form"] > .identity-warning {
+  order: 16;
+  display: none !important;
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(180, 83, 9, 0.24);
+  background: var(--skin-away-bg);
+  color: var(--skin-away-ink);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* Reveal all tucked fields seamlessly when "高级" is open */
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) [data-ws-part="home.server-target"] > label[for="server-port"] {
+  display: flex !important;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 13px 10px;
+  border-left: 1px solid var(--skin-line);
+  border-right: 1px solid var(--skin-line);
+  background: var(--skin-subtle);
+  box-sizing: border-box;
+}
+
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) [data-ws-part="home.server-target"] > label[for="server-port"] [data-ws-part="home.field"] {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--skin-line-strong);
+  background: var(--skin-surface-elevated);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) [data-ws-part="home.server-target"] > label[for="server-port"] [data-ws-part="home.field"] svg {
+  display: none;
+}
+
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) [data-ws-part="home.server-target"] > label[for="server-port"] input {
+  width: 100%;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--skin-ink-strong);
+}
+
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="server-password"] {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
   padding: 4px 13px 6px;
   border-left: 1px solid var(--skin-line);
   border-right: 1px solid var(--skin-line);
   background: var(--skin-subtle);
+  box-sizing: border-box;
 }
 
-[data-ws-part="home.form"] > label[for="channel"] + [data-ws-part="home.field"] {
-  order: 12;
-  display: none !important;
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="server-password"] + [data-ws-part="home.field"] {
+  display: flex !important;
+  align-items: center;
+  margin: 0;
+  padding: 0 13px 10px;
+  border: 0;
+  border-left: 1px solid var(--skin-line);
+  border-right: 1px solid var(--skin-line);
+  border-radius: 0;
+  background: var(--skin-subtle);
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="channel"] {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 13px 6px;
+  border-left: 1px solid var(--skin-line);
+  border-right: 1px solid var(--skin-line);
+  background: var(--skin-subtle);
+  box-sizing: border-box;
+}
+
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="channel"] + [data-ws-part="home.field"] {
+  display: flex !important;
+  align-items: center;
   margin: 0;
   padding: 0 13px 12px;
   border: 0;
@@ -411,33 +647,10 @@
   border-radius: 0 0 12px 12px;
   background: var(--skin-subtle);
   box-shadow: none;
+  box-sizing: border-box;
 }
 
-[data-ws-part="home.form"] > .identity-warning {
-  order: 13;
-  display: none !important;
-  margin: 10px 0 0;
-  padding: 9px 11px;
-  border-radius: 10px;
-  border: 1px solid var(--skin-away-ink);
-  border-color: rgba(180, 83, 9, 0.24);
-  background: var(--skin-away-bg);
-  color: var(--skin-away-ink);
-  font-size: 11.5px;
-  line-height: 1.5;
-}
-
-[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="channel"] {
-  display: flex !important;
-  align-items: center;
-  gap: 6px;
-}
-
-[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="channel"] + [data-ws-part="home.field"] {
-  display: flex !important;
-  align-items: center;
-}
-
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="server-password"] + [data-ws-part="home.field"] input,
 [data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="channel"] + [data-ws-part="home.field"] input {
   width: 100%;
   min-height: 38px;
@@ -449,6 +662,7 @@
   box-sizing: border-box;
 }
 
+[data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="server-password"] + [data-ws-part="home.field"] svg,
 [data-ws-part="home.form"]:has([data-ws-part="home.identity"][open]) > label[for="channel"] + [data-ws-part="home.field"] svg {
   display: none;
 }
@@ -459,7 +673,7 @@
 
 [data-ws-part="home.form"] > [data-ws-part="home.connect"] {
   order: 20;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 [data-ws-part="home.form"] > .cancel-connect-button {
@@ -495,6 +709,14 @@
 
 [data-ws-part="home.field"] input::placeholder {
   color: var(--skin-muted);
+}
+
+[data-ws-part="home.field"] input:focus,
+[data-ws-part="home.field"] input:focus-visible,
+[data-ws-part="home.field"] select:focus,
+[data-ws-part="home.field"] select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 [data-ws-part="home.identity"],
