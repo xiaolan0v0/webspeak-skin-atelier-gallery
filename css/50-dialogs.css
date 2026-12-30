@@ -1,0 +1,404 @@
+/* ============================================================================
+   5. SHARED MENUS, DIALOGS, SETTINGS & TOASTS — Unified 6-Theme Floating Glass
+   ============================================================================ */
+[data-ws-part="app"] .modal-backdrop {
+  z-index: 1000 !important;
+  background: rgba(10, 12, 18, 0.46) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+[data-ws-part="voice.audio-settings"],
+[data-ws-part="voice.screen-share-settings"],
+[data-ws-part="voice.favorite-servers.dialog"],
+[data-ws-part="voice.invite.dialog"],
+[data-ws-part="auth.password.dialog"],
+[data-ws-part="voice.context-menu"] {
+  border-radius: 18px !important;
+  border: 1px solid var(--skin-island-border) !important;
+  background: var(--skin-surface-elevated) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--skin-ink) !important;
+  box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow) !important;
+}
+
+[data-ws-part="voice.context-menu.move-submenu"] {
+  border-radius: 16px !important;
+  border: 1px solid var(--skin-island-border) !important;
+  background: var(--skin-popover-bg) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  color: var(--skin-ink) !important;
+  box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow) !important;
+}
+
+[data-ws-part="voice.context-menu"] .member-menu-header strong {
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-part="voice.context-menu.move-submenu"] button small,
+[data-ws-part="voice.context-menu.move-submenu"] .member-submenu-empty {
+  color: var(--skin-muted) !important;
+}
+
+[data-ws-part="skin.menu"],
+[data-ws-part="language.menu"],
+[data-ws-part="voice.performance.panel"] {
+  border-radius: 18px !important;
+  border: 1px solid var(--skin-island-border) !important;
+  background: var(--skin-popover-bg) !important;
+  backdrop-filter: blur(26px) !important;
+  -webkit-backdrop-filter: blur(26px) !important;
+  color: var(--skin-ink) !important;
+  box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow) !important;
+}
+
+[data-ws-part="skin.menu"],
+[data-ws-part="language.menu"] {
+  min-width: 220px;
+  padding: 6px;
+}
+
+[data-ws-part="skin.option"],
+[data-ws-part="language.option"],
+[data-ws-part="voice.context-menu"] button {
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--skin-ink);
+  white-space: nowrap;
+  padding: 7px 10px;
+}
+
+[data-ws-part="skin.option"]:hover,
+[data-ws-part="language.option"]:hover,
+[data-ws-part="skin.option"][aria-selected="true"],
+[data-ws-part="language.option"][aria-selected="true"],
+[data-ws-part="voice.context-menu"] button:hover:not(:disabled) {
+  background: var(--skin-accent-soft);
+  color: var(--skin-accent);
+}
+
+/* Audio Settings Modal Internal Alignment */
+[data-ws-part="voice.audio-settings"] .settings-nav {
+  background: var(--skin-surface-sub) !important;
+  border-right: 1px solid var(--skin-line) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-title {
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-nav-item {
+  color: var(--skin-muted) !important;
+  border-radius: 10px !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-nav-item:hover:not(.active) {
+  background: var(--skin-hover) !important;
+  color: var(--skin-ink) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-nav-item.active {
+  color: var(--skin-accent) !important;
+  background: var(--skin-accent-soft) !important;
+  border-left-color: var(--skin-accent) !important;
+  font-weight: 700 !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-version,
+[data-ws-part="voice.audio-settings"] .settings-version span {
+  color: var(--skin-muted) !important;
+  border-top-color: var(--skin-line) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-header {
+  min-height: 60px !important;
+  padding: 0 24px !important;
+  border-bottom: 1px solid var(--skin-line) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-header h2 {
+  color: var(--skin-ink-strong) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-header button,
+[data-ws-part="voice.audio-settings"] .close-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50% !important;
+  border: 1px solid var(--skin-line) !important;
+  background: var(--skin-pill-bg) !important;
+  color: var(--skin-muted) !important;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-header button:hover,
+[data-ws-part="voice.audio-settings"] .close-button:hover {
+  background: var(--skin-hover) !important;
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-content {
+  scrollbar-width: thin;
+  scrollbar-color: var(--skin-scroll-thumb) transparent;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-section h3 {
+  color: var(--skin-ink-strong) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-section h3 .ui-icon {
+  color: var(--skin-accent) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-label,
+[data-ws-part="voice.audio-settings"] .meter-labels,
+[data-ws-part="voice.audio-settings"] .settings-hint,
+[data-ws-part="voice.audio-settings"] .background-call-note,
+[data-ws-part="voice.audio-settings"] .ptt-indicator {
+  color: var(--skin-muted) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-range-row strong {
+  color: var(--skin-accent) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-separator {
+  border-top-color: var(--skin-line) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-error {
+  color: var(--skin-danger-ink) !important;
+}
+
+[data-ws-part="voice.audio-settings"] input,
+[data-ws-part="voice.audio-settings"] select,
+[data-ws-part="voice.audio-settings"] .settings-select,
+[data-ws-part="voice.audio-settings"] .select-like,
+[data-ws-part="voice.audio-settings.device-select-trigger"],
+[data-ws-part="auth.password.field"] {
+  border-radius: 10px !important;
+  border: 1px solid var(--skin-line-strong) !important;
+  background: var(--skin-subtle) !important;
+  color: var(--skin-ink) !important;
+}
+
+[data-ws-part="voice.audio-settings.device-select-menu"] {
+  z-index: 1020 !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--skin-island-border) !important;
+  background: var(--skin-popover-bg) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  color: var(--skin-ink) !important;
+  padding: 5px !important;
+  box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-select-option {
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  color: var(--skin-ink) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-select-option:hover,
+[data-ws-part="voice.audio-settings"] .settings-select-option.active,
+[data-ws-part="voice.audio-settings"] .settings-select-option[aria-selected="true"] {
+  background: var(--skin-accent-soft) !important;
+  color: var(--skin-accent) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-select:focus-visible,
+[data-ws-part="voice.audio-settings"] .settings-select:focus,
+[data-ws-part="voice.audio-settings"] .field-wrap:focus-within,
+[data-ws-part="voice.screen-share-settings"] .field-wrap:focus-within,
+[data-ws-part="auth.password.dialog"] .field-wrap:focus-within {
+  border-color: var(--skin-accent) !important;
+  box-shadow: 0 0 0 2px var(--skin-accent-soft) !important;
+  color: var(--skin-ink) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .mic-test {
+  border-radius: 14px !important;
+  border: 1px solid var(--skin-line) !important;
+  background: var(--skin-subtle) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .mic-test-header strong {
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .mic-test-header button {
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+  border: 1px solid var(--skin-accent-line) !important;
+  background: var(--skin-accent-soft) !important;
+  color: var(--skin-accent) !important;
+  font-weight: 600 !important;
+}
+
+[data-ws-part="voice.audio-settings"] .meter {
+  border-bottom-color: var(--skin-line) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .meter i {
+  background: var(--skin-track-bg) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .meter i.active {
+  background: var(--skin-accent) !important;
+  box-shadow: 0 0 8px var(--skin-accent-glow) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .mic-mode-switch {
+  border-radius: 10px !important;
+  border: 1px solid var(--skin-line) !important;
+  background: var(--skin-pill-bg) !important;
+  padding: 3px !important;
+}
+
+[data-ws-part="voice.audio-settings"] .mic-mode-switch button {
+  color: var(--skin-muted) !important;
+  border-radius: 8px !important;
+}
+
+[data-ws-part="voice.audio-settings"] .mic-mode-switch button.active {
+  background: var(--skin-island-center) !important;
+  color: var(--skin-ink-strong) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .mode-note {
+  border-radius: 10px !important;
+  border: 1px solid var(--skin-accent-line) !important;
+  background: var(--skin-accent-soft) !important;
+  color: var(--skin-ink) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-toggle input[type="checkbox"],
+[data-ws-part="voice.screen-share-settings"] input[type="checkbox"] {
+  accent-color: var(--skin-accent) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .noise-suppression-toggle,
+[data-ws-part="voice.audio-settings"] label:has(select.noise-suppression-level) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--skin-line) !important;
+  background: var(--skin-subtle) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .noise-suppression-toggle > span,
+[data-ws-part="voice.audio-settings"] label:has(select.noise-suppression-level) > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+[data-ws-part="voice.audio-settings"] .noise-suppression-toggle strong,
+[data-ws-part="voice.audio-settings"] label:has(select.noise-suppression-level) strong {
+  display: block !important;
+  color: var(--skin-ink-strong) !important;
+  font-size: 13px !important;
+  margin-bottom: 3px;
+}
+
+[data-ws-part="voice.audio-settings"] .noise-suppression-toggle small,
+[data-ws-part="voice.audio-settings"] label:has(select.noise-suppression-level) small {
+  display: block !important;
+  color: var(--skin-muted) !important;
+  line-height: 1.45;
+}
+
+[data-ws-part="voice.audio-settings"] select.noise-suppression-level {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 148px !important;
+  max-width: 180px !important;
+  white-space: nowrap !important;
+}
+
+[data-ws-part="voice.audio-settings"] .audio-level-row strong {
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .permission-granted {
+  color: var(--skin-accent) !important;
+  font-weight: 600 !important;
+}
+
+[data-ws-part="voice.audio-settings"] .permission-denied {
+  color: var(--skin-danger-ink) !important;
+  font-weight: 600 !important;
+}
+
+[data-ws-part="voice.audio-settings"] .audio-level-track {
+  background: var(--skin-track-bg) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .settings-footer {
+  border-top: 1px solid var(--skin-line) !important;
+  min-height: 60px !important;
+  padding: 12px 24px !important;
+}
+
+[data-ws-part="voice.audio-settings"] .text-button,
+[data-ws-part="voice.audio-settings"] .identity-import-cancel {
+  color: var(--skin-muted) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+}
+
+[data-ws-part="voice.audio-settings"] .text-button:hover,
+[data-ws-part="voice.audio-settings"] .identity-import-cancel:hover {
+  color: var(--skin-ink-strong) !important;
+  background: var(--skin-hover) !important;
+}
+
+[data-ws-part="voice.audio-settings"] .save-button,
+[data-ws-part="voice.audio-settings"] .primary-button,
+[data-ws-part="voice.screen-share-settings"] .primary-button,
+[data-ws-part="voice.invite.dialog"] .primary-button,
+[data-ws-part="auth.password.dialog"] .primary-button {
+  border-radius: 999px !important;
+  background: var(--skin-cta-bg) !important;
+  color: var(--skin-cta-fg) !important;
+  border-color: transparent !important;
+}
+
+[data-ws-part="voice.audio-settings"] .save-button:hover:not(:disabled),
+[data-ws-part="voice.audio-settings"] .primary-button:hover:not(:disabled),
+[data-ws-part="voice.screen-share-settings"] .primary-button:hover:not(:disabled),
+[data-ws-part="voice.invite.dialog"] .primary-button:hover:not(:disabled),
+[data-ws-part="auth.password.dialog"] .primary-button:hover:not(:disabled) {
+  background: var(--skin-cta-hover) !important;
+}
+
+[data-ws-part="auth.password.title"] {
+  font-family: var(--skin-font-sans);
+  font-weight: 700;
+  color: var(--skin-ink-strong);
+}
+
+[data-ws-part="app.toast"] {
+  border-radius: 12px;
+  border: 1px solid var(--skin-island-border);
+  background: var(--skin-popover-bg);
+  color: var(--skin-ink);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--skin-popover-shadow);
+}

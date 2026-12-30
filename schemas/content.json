@@ -1,0 +1,77 @@
+{
+  "defaultLocale": "zh-CN",
+  "locales": {
+    "zh-CN": {
+      "home": {
+        "brandName": "Atelier"
+      },
+      "messages": {
+        "brandName": "Atelier",
+        "homeComponentName": "浮岛画廊首页",
+        "homeAccessibleName": "浮岛画廊连接页",
+        "voiceComponentName": "浮岛画廊工作台",
+        "voiceAccessibleName": "浮岛画廊语音工作台",
+        "heroEyebrow": "ATELIER · FLOATING VOICE LOUNGE",
+        "heroTitle": "简约通透，专注每一次连麦。",
+        "heroSub": "双浮岛玻璃画廊视觉皮肤，内置 6 套昼夜主题无缝热切换，完整保留 WebSpeak 全部原生功能。",
+        "accessEyebrow": "CONNECT",
+        "accessTitle": "连接语音服务器",
+        "accessHint": "填写服务器与昵称即可进入频道，保留全部原版连接选项",
+        "footerLine": "Atelier Gallery · Standard Open Skin for WebSpeak",
+        "onlineBadge": "在线",
+        "channelsHeader": "语音频道",
+        "inviteLabel": "邀请",
+        "shareHeading": "频道内正在共享屏幕",
+        "shareWatch": "观看 →",
+        "shareLive": "LIVE",
+        "shareLeave": "退出观看",
+        "stopScreenShare": "停止共享",
+        "themeGroupDark": "暗夜系列",
+        "themeGroupLight": "昼光系列",
+        "themeMenuTitle": "切换配色（当前会话有效）",
+        "themeCoastalLight": "晴空浮岛",
+        "themeObsidianDark": "暮色暗夜",
+        "themeMarineDark": "星夜深海",
+        "themeVelvetDark": "绛紫霓暮",
+        "themeObsidianLight": "暖岩白昼",
+        "themeSakuraLight": "樱雾晚霞"
+      }
+    },
+    "en": {
+      "home": {
+        "brandName": "Atelier"
+      },
+      "messages": {
+        "brandName": "Atelier",
+        "homeComponentName": "Atelier Gallery Home",
+        "homeAccessibleName": "Atelier Voice Connection Page",
+        "voiceComponentName": "Atelier Gallery Workspace",
+        "voiceAccessibleName": "Atelier Voice Workspace",
+        "heroEyebrow": "ATELIER · FLOATING VOICE LOUNGE",
+        "heroTitle": "Calm, airy, built for voice.",
+        "heroSub": "A two-island floating gallery skin with 6 built-in day/night themes. Visual-only — all native WebSpeak features preserved.",
+        "accessEyebrow": "CONNECT",
+        "accessTitle": "Connect to Server",
+        "accessHint": "Enter your server details and nickname with all native connection options intact",
+        "footerLine": "Atelier Gallery · Standard Open Skin for WebSpeak",
+        "onlineBadge": "Online",
+        "channelsHeader": "CHANNELS",
+        "inviteLabel": "Invite",
+        "shareHeading": "Active Screen Shares",
+        "shareWatch": "Watch →",
+        "shareLive": "LIVE",
+        "shareLeave": "Leave Share",
+        "stopScreenShare": "Stop Share",
+        "themeGroupDark": "Dark Themes",
+        "themeGroupLight": "Light Themes",
+        "themeMenuTitle": "Appearance (current session)",
+        "themeCoastalLight": "Coastal Light",
+        "themeObsidianDark": "Obsidian Dark",
+        "themeMarineDark": "Marine Dark",
+        "themeVelvetDark": "Velvet Dark",
+        "themeObsidianLight": "Warm Stone",
+        "themeSakuraLight": "Sakura Mist"
+      }
+    }
+  }
+}

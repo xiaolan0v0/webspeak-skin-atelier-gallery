@@ -1,0 +1,701 @@
+/* ============================================================================
+   2. VOICE SURFACE — Standard 2-Island Floating Gallery + 6-Theme Switcher
+   (Theme-colored speaking emphasis — ZERO green anywhere)
+   ============================================================================ */
+[data-ws-plugin-part="atelier-voice.shell"] {
+  position: relative;
+  height: calc(var(--ws-viewport-height, 100dvh) / var(--ui-scale, 1));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--skin-bg-backdrop);
+  color: var(--skin-ink);
+  font-family: var(--skin-font-sans);
+  overflow: hidden;
+}
+
+/* 2-Column Floating Island Stage */
+[data-ws-plugin-part="atelier-voice.body"] {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 14px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: clamp(244px, 20vw, 288px) minmax(0, 1fr);
+  gap: 12px;
+  background: transparent;
+  overflow: hidden;
+}
+
+[data-ws-plugin-part="atelier-voice.sidebar"],
+[data-ws-plugin-part="atelier-voice.center"] {
+  min-height: 0;
+  border-radius: var(--skin-radius-lg);
+  border: 1px solid var(--skin-island-border);
+  box-shadow: var(--skin-island-highlight), var(--skin-island-shadow);
+  backdrop-filter: blur(var(--skin-glass-blur));
+  -webkit-backdrop-filter: blur(var(--skin-glass-blur));
+  display: flex;
+  flex-direction: column;
+}
+
+[data-ws-plugin-part="atelier-voice.sidebar"] {
+  position: relative;
+  z-index: 20;
+  background: var(--skin-island-side);
+  overflow: visible;
+}
+
+[data-ws-plugin-part="atelier-voice.side-brand"] {
+  flex: 0 0 auto;
+  padding: 15px 15px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+[data-ws-plugin-part="atelier-voice.brand-lockup"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+[data-ws-plugin-part="atelier-voice.brand-text"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+[data-ws-plugin-part="atelier-voice.brand-name"] {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--skin-ink-strong);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-ws-plugin-part="atelier-voice.brand-sub"] {
+  font-size: 11px;
+  color: var(--skin-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-ws-plugin-part="atelier-voice.live-pill"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--skin-accent-soft);
+  color: var(--skin-accent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+[data-ws-plugin-part="atelier-voice.live-dot"] {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--skin-accent);
+  box-shadow: 0 0 8px var(--skin-accent-glow);
+  display: inline-block;
+}
+
+[data-ws-plugin-part="atelier-voice.server-switcher"] {
+  padding: 0 12px 4px;
+}
+
+[data-ws-plugin-part="atelier-voice.server-switcher"]:empty {
+  display: none;
+}
+
+[data-ws-plugin-part="atelier-voice.connection-status"] [data-ws-part="voice.connection-status"] {
+  margin: 4px 10px 4px;
+  padding: 10px 12px;
+  border-radius: var(--skin-radius-md);
+  border: 1px solid var(--skin-accent-line);
+  background: var(--skin-subtle);
+  color: var(--skin-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-ws-plugin-part="atelier-voice.connection-status"] [data-ws-part="voice.connection-status.reconnect"] {
+  min-height: 32px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--skin-cta-bg);
+  color: var(--skin-cta-fg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-ws-plugin-part="atelier-voice.sidebar-head"] {
+  flex: 0 0 auto;
+  padding: 6px 16px 4px;
+}
+
+[data-ws-plugin-part="atelier-voice.sidebar-kicker"] {
+  font-size: var(--skin-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--skin-muted);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-scroll"] {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 10px 8px;
+  overscroll-behavior: contain;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.list"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] .ws-voice-channel-branch-content {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.node"] {
+  list-style: none;
+  margin: 0 0 2px;
+  padding: 0;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.line"] {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-left: calc(var(--channel-depth, 0) * 14px);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.expander"] {
+  min-width: 22px;
+  min-height: 24px;
+  flex: 0 0 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--skin-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.expander"]:hover {
+  background: var(--skin-hover);
+  color: var(--skin-ink);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.row"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--skin-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.row"]:hover {
+  background: var(--skin-hover);
+  color: var(--skin-ink);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.node"][data-current="true"] > [data-ws-part="voice.channel-tree.line"] > [data-ws-part="voice.channel-tree.row"] {
+  background: var(--skin-subtle);
+  color: var(--skin-ink-strong);
+  font-weight: 600;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.icon"] {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--skin-muted);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.node"][data-current="true"] [data-ws-part="voice.channel-tree.icon"] {
+  color: var(--skin-accent);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.name"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.join-hint"] {
+  display: none;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.count"] {
+  flex: 0 0 auto;
+  font-size: var(--skin-text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--skin-muted);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.branch"][data-expanded="false"] {
+  display: none;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"] {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px 5px calc(var(--channel-depth, 0) * 14px + 18px);
+  margin: 2px 0;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  color: var(--skin-ink);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:hover {
+  background: var(--skin-hover);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.avatar"] {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: var(--skin-text-xs);
+  font-weight: 700;
+  color: #ffffff;
+  transition: box-shadow 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member-name"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has(.ws-voice-channel-member-self) [data-ws-part="voice.channel-tree.avatar"]:not([style*="url("]) {
+  background: var(--skin-cta-bg) !important;
+  color: var(--skin-cta-fg) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] .ws-voice-channel-member-self {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--skin-accent-soft);
+  color: var(--skin-accent);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] .ws-voice-channel-member-mic,
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member-muted"] {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  color: var(--skin-muted);
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member-screen-share"] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 6px;
+  display: inline-grid !important;
+  place-items: center !important;
+  background: var(--skin-accent-soft) !important;
+  border: 1px solid var(--skin-accent-line) !important;
+  color: var(--skin-accent) !important;
+  line-height: 0;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member-screen-share"] svg {
+  display: block;
+  margin: 0;
+}
+
+/* Speaking Emphasis — Theme Accent Color */
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"][data-speaking="true"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has([data-ws-part="voice.channel-tree.member-speaking"]),
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has(.is-speaking),
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has(.speaking),
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"].speaking {
+  background: var(--skin-speaking-bg) !important;
+  border-color: var(--skin-speaking-border) !important;
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"][data-speaking="true"] [data-ws-part="voice.channel-tree.avatar"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has([data-ws-part="voice.channel-tree.member-speaking"]) [data-ws-part="voice.channel-tree.avatar"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has(.is-speaking) [data-ws-part="voice.channel-tree.avatar"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has(.speaking) [data-ws-part="voice.channel-tree.avatar"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"].speaking [data-ws-part="voice.channel-tree.avatar"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.avatar"].is-speaking {
+  box-shadow: 0 0 0 2px var(--skin-island-side), 0 0 0 4px var(--skin-speaking-ring), 0 0 14px var(--skin-speaking-glow) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"][data-speaking="true"] [data-ws-part="voice.channel-tree.member-name"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has([data-ws-part="voice.channel-tree.member-speaking"]) [data-ws-part="voice.channel-tree.member-name"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has(.is-speaking) [data-ws-part="voice.channel-tree.member-name"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"]:has(.speaking) [data-ws-part="voice.channel-tree.member-name"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member"].speaking [data-ws-part="voice.channel-tree.member-name"] {
+  font-weight: 700 !important;
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member-speaking"],
+[data-ws-plugin-part="atelier-voice.channel-tree"] .ws-voice-channel-member-speaking {
+  flex: 0 0 auto;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: auto !important;
+  height: auto !important;
+  color: var(--skin-speaking-ink) !important;
+  background: var(--skin-speaking-bg) !important;
+  border: 1px solid var(--skin-speaking-border) !important;
+  border-radius: 999px !important;
+  padding: 1px 7px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+}
+
+[data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.member-away"] {
+  color: var(--skin-away-ink);
+  font-weight: 700;
+}
+
+[data-ws-part="app"] .voice-card.speaking {
+  border-color: var(--skin-speaking-border) !important;
+  box-shadow: 0 0 14px var(--skin-speaking-glow) !important;
+}
+
+[data-ws-part="app"] .voice-status.speaking,
+[data-ws-part="app"] .voice-card.speaking > span {
+  color: var(--skin-speaking-ink) !important;
+  border-color: var(--skin-speaking-border) !important;
+}
+
+[data-ws-part="app"] .member-avatar.speaking,
+[data-ws-part="app"] .voice-avatar.speaking {
+  box-shadow: 0 0 0 2px var(--skin-island-side), 0 0 0 4px var(--skin-speaking-ring), 0 0 14px var(--skin-speaking-glow) !important;
+}
+
+/* ============================================================================
+   CENTER TOPBAR & BUILT-IN DECLARATIVE 6-THEME SWITCHER (<details>)
+   ============================================================================ */
+[data-ws-plugin-part="atelier-voice.center-top"] {
+  flex: 0 0 auto;
+  padding: 12px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  z-index: 30;
+}
+
+[data-ws-plugin-part="atelier-voice.room-context"] {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+[data-ws-plugin-part="atelier-voice.room-title"] {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--skin-ink-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-ws-plugin-part="atelier-voice.header-right"] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  flex: 0 1 auto;
+}
+
+[data-ws-plugin-part="atelier-voice.center-top"] [data-ws-part="voice.performance.panel"] {
+  left: 0 !important;
+  right: auto !important;
+  top: calc(100% + 8px) !important;
+  width: min(380px, calc(100vw - 32px)) !important;
+  max-height: calc(100dvh - 104px) !important;
+  overflow-y: auto !important;
+  z-index: 80 !important;
+  box-sizing: border-box !important;
+}
+
+[data-ws-plugin-part="atelier-voice.header-right"] [data-ws-part="language.trigger"],
+[data-ws-plugin-part="atelier-voice.header-right"] [data-ws-part="skin.trigger"],
+[data-ws-plugin-part="atelier-voice.header-right"] .performance-trigger,
+[data-ws-plugin-part="atelier-voice.plugin-launcher"] button,
+[data-ws-plugin-part="atelier-voice.invite-btn"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--skin-line);
+  background: var(--skin-pill-bg);
+  color: var(--skin-ink);
+  font-family: var(--skin-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.header-right"] [data-ws-part="language.trigger"]:hover,
+[data-ws-plugin-part="atelier-voice.header-right"] [data-ws-part="skin.trigger"]:hover,
+[data-ws-plugin-part="atelier-voice.header-right"] .performance-trigger:hover,
+[data-ws-plugin-part="atelier-voice.plugin-launcher"] button:hover,
+[data-ws-plugin-part="atelier-voice.invite-btn"]:hover {
+  border-color: var(--skin-accent-line);
+  background: var(--skin-hover);
+  color: var(--skin-ink-strong);
+}
+
+[data-ws-plugin-part="atelier-voice.disconnect-control"] .ws-plugin-disconnect-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--skin-danger-soft);
+  color: var(--skin-danger-ink);
+  font-family: var(--skin-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.disconnect-control"] .ws-plugin-disconnect-control:hover {
+  background: var(--skin-danger-ink);
+  color: #ffffff;
+}
+
+/* Declarative 6-Theme <details> Switcher */
+[data-ws-plugin-part="atelier-home.theme-menu"],
+[data-ws-plugin-part="atelier-voice.theme-menu"] {
+  position: relative;
+  display: inline-block;
+}
+
+[data-ws-plugin-part="atelier-home.theme-trigger"],
+[data-ws-plugin-part="atelier-voice.theme-trigger"] {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--skin-line);
+  background: var(--skin-pill-bg);
+  color: var(--skin-ink);
+  font-family: var(--skin-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-home.theme-trigger"] {
+  min-height: 32px;
+  background: var(--skin-island-center);
+  box-shadow: var(--skin-island-highlight);
+}
+
+[data-ws-plugin-part="atelier-home.theme-trigger"]::-webkit-details-marker,
+[data-ws-plugin-part="atelier-voice.theme-trigger"]::-webkit-details-marker {
+  display: none;
+}
+
+[data-ws-plugin-part="atelier-home.theme-trigger"]:hover,
+[data-ws-plugin-part="atelier-voice.theme-trigger"]:hover,
+[data-ws-plugin-part="atelier-home.theme-menu"][open] > [data-ws-plugin-part="atelier-home.theme-trigger"],
+[data-ws-plugin-part="atelier-voice.theme-menu"][open] > [data-ws-plugin-part="atelier-voice.theme-trigger"] {
+  border-color: var(--skin-accent-line);
+  background: var(--skin-accent-soft);
+  color: var(--skin-accent);
+}
+
+[data-ws-plugin-part="atelier-home.theme-dot-active"],
+[data-ws-plugin-part="atelier-voice.theme-dot-active"] {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--skin-accent);
+  box-shadow: 0 0 0 2px var(--skin-accent-soft);
+  flex: 0 0 9px;
+}
+
+[data-ws-plugin-part="atelier-home.theme-popover"],
+[data-ws-plugin-part="atelier-voice.theme-popover"] {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 264px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--skin-island-border);
+  background: var(--skin-popover-bg);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-ws-plugin-part="atelier-home.theme-group-label"],
+[data-ws-plugin-part="atelier-voice.theme-group-label"] {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--skin-muted);
+  padding: 2px 2px 0;
+}
+
+[data-ws-plugin-part="atelier-home.theme-grid"],
+[data-ws-plugin-part="atelier-voice.theme-grid"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+[data-ws-plugin-part="atelier-home.theme-card"],
+[data-ws-plugin-part="atelier-voice.theme-card"] {
+  padding: 6px;
+  border-radius: 11px;
+  border: 1.5px solid var(--skin-line);
+  background: var(--skin-subtle);
+  color: var(--skin-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-home.theme-card"]:hover,
+[data-ws-plugin-part="atelier-voice.theme-card"]:hover {
+  border-color: var(--skin-accent-line);
+  background: var(--skin-hover);
+  transform: translateY(-1px);
+}
+
+[data-ws-plugin-part="atelier-home.theme-card-label"],
+[data-ws-plugin-part="atelier-voice.theme-card-label"] {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+[data-ws-plugin-part="atelier-home.theme-swatch"],
+[data-ws-plugin-part="atelier-voice.theme-swatch"] {
+  width: 100%;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  display: block;
+}
+
+[data-ws-plugin-part="atelier-home.theme-swatch"].sw-obsidian-dark,
+[data-ws-plugin-part="atelier-voice.theme-swatch"].sw-obsidian-dark {
+  background: linear-gradient(135deg, #0a0c10 0%, #1b202c 68%, #e6a856 100%);
+}
+[data-ws-plugin-part="atelier-home.theme-swatch"].sw-marine-dark,
+[data-ws-plugin-part="atelier-voice.theme-swatch"].sw-marine-dark {
+  background: linear-gradient(135deg, #070d18 0%, #121a2b 68%, #60a5fa 100%);
+}
+[data-ws-plugin-part="atelier-home.theme-swatch"].sw-velvet-dark,
+[data-ws-plugin-part="atelier-voice.theme-swatch"].sw-velvet-dark {
+  background: linear-gradient(135deg, #0b0912 0%, #201a32 68%, #a78bfa 100%);
+}
+[data-ws-plugin-part="atelier-home.theme-swatch"].sw-obsidian-light,
+[data-ws-plugin-part="atelier-voice.theme-swatch"].sw-obsidian-light {
+  background: linear-gradient(135deg, #eae5dc 0%, #fcfaf6 68%, #b8651b 100%);
+}
+[data-ws-plugin-part="atelier-home.theme-swatch"].sw-coastal-light,
+[data-ws-plugin-part="atelier-voice.theme-swatch"].sw-coastal-light {
+  background: linear-gradient(135deg, #e5eef9 0%, #ffffff 68%, #2563eb 100%);
+}
+[data-ws-plugin-part="atelier-home.theme-swatch"].sw-sakura-light,
+[data-ws-plugin-part="atelier-voice.theme-swatch"].sw-sakura-light {
+  background: linear-gradient(135deg, #f8edf2 0%, #fffdfe 68%, #c02669 100%);
+}
+
+/* Active Theme Card Highlight */
+:root:has([data-ws-plugin-part="atelier-voice.theme-coastal-light"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-coastal-light,
+:root:has([data-ws-plugin-part="atelier-home.theme-coastal-light"]) [data-ws-plugin-part="atelier-home.theme-card"].is-coastal-light,
+:root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-dark"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-obsidian-dark,
+:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-dark"]) [data-ws-plugin-part="atelier-home.theme-card"].is-obsidian-dark,
+:root:has([data-ws-plugin-part="atelier-voice.theme-marine-dark"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-marine-dark,
+:root:has([data-ws-plugin-part="atelier-home.theme-marine-dark"]) [data-ws-plugin-part="atelier-home.theme-card"].is-marine-dark,
+:root:has([data-ws-plugin-part="atelier-voice.theme-velvet-dark"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-velvet-dark,
+:root:has([data-ws-plugin-part="atelier-home.theme-velvet-dark"]) [data-ws-plugin-part="atelier-home.theme-card"].is-velvet-dark,
+:root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-light"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-obsidian-light,
+:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-light"]) [data-ws-plugin-part="atelier-home.theme-card"].is-obsidian-light,
+:root:has([data-ws-plugin-part="atelier-voice.theme-sakura-light"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-sakura-light,
+:root:has([data-ws-plugin-part="atelier-home.theme-sakura-light"]) [data-ws-plugin-part="atelier-home.theme-card"].is-sakura-light {
+  border-color: var(--skin-accent);
+  background: var(--skin-accent-soft);
+  color: var(--skin-accent);
+}

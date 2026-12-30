@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 3,
+  "components": [
+    {
+      "id": "atelier-home",
+      "name": "{{skin.messages.homeComponentName}}",
+      "page": "home",
+      "mode": "surface",
+      "accessibleName": "{{skin.messages.homeAccessibleName}}",
+      "permissions": [
+        "ui.surface.replace",
+        "session.status.read"
+      ],
+      "state": {
+        "theme": "coastal-light"
+      },
+      "actions": {
+        "theme-coastal-light": { "type": "ui.setState", "args": { "key": "theme", "value": "coastal-light" } },
+        "theme-obsidian-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "obsidian-dark" } },
+        "theme-marine-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "marine-dark" } },
+        "theme-velvet-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "velvet-dark" } },
+        "theme-obsidian-light": { "type": "ui.setState", "args": { "key": "theme", "value": "obsidian-light" } },
+        "theme-sakura-light": { "type": "ui.setState", "args": { "key": "theme", "value": "sakura-light" } }
+      },
+      "root": {
+        "tag": "div",
+        "part": "home",
+        "children": [
+          { "tag": "span", "part": "theme-coastal-light", "when": { "path": "state.theme", "equals": "coastal-light" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-obsidian-dark", "when": { "path": "state.theme", "equals": "obsidian-dark" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-marine-dark", "when": { "path": "state.theme", "equals": "marine-dark" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-velvet-dark", "when": { "path": "state.theme", "equals": "velvet-dark" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-obsidian-light", "when": { "path": "state.theme", "equals": "obsidian-light" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-sakura-light", "when": { "path": "state.theme", "equals": "sakura-light" }, "attributes": { "aria-hidden": "true" } },
+          {
+            "tag": "header",
+            "part": "topbar",
+            "children": [
+              {
+                "tag": "div",
+                "part": "brand-lockup",
+                "children": [
+                  {
+                    "tag": "span",
+                    "part": "brand-emblem",
+                    "attributes": { "aria-hidden": "true" },
+                    "children": [
+                      {
+                        "tag": "svg",
+                        "attributes": {
+                          "width": "16",
+                          "height": "16",
+                          "viewbox": "0 0 24 24",
+                          "fill": "none",
+                          "stroke": "currentColor",
+                          "stroke-width": "2",
+                          "stroke-linecap": "round",
+                          "stroke-linejoin": "round"
+                        },
+                        "children": [
+                          { "tag": "rect", "attributes": { "x": "3", "y": "4", "width": "7", "height": "16", "rx": "2.5" } },
+                          { "tag": "rect", "attributes": { "x": "12.5", "y": "4", "width": "8.5", "height": "16", "rx": "2.5" } }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "span",
+                    "part": "brand-name",
+                    "children": [{ "text": "{{skin.messages.brandName}}" }]
+                  }
+                ]
+              },
+              {
+                "tag": "div",
+                "part": "topbar-right",
+                "children": [
+                  {
+                    "tag": "details",
+                    "part": "theme-menu",
+                    "children": [
+                      {
+                        "tag": "summary",
+                        "part": "theme-trigger",
+                        "attributes": { "aria-label": "{{skin.messages.themeMenuTitle}}" },
+                        "children": [
+                          { "tag": "span", "part": "theme-dot-active", "attributes": { "aria-hidden": "true" } },
+                          { "tag": "span", "when": { "path": "state.theme", "equals": "coastal-light" }, "children": [{ "text": "{{skin.messages.themeCoastalLight}}" }] },
+                          { "tag": "span", "when": { "path": "state.theme", "equals": "obsidian-dark" }, "children": [{ "text": "{{skin.messages.themeObsidianDark}}" }] },
+                          { "tag": "span", "when": { "path": "state.theme", "equals": "marine-dark" }, "children": [{ "text": "{{skin.messages.themeMarineDark}}" }] },
+                          { "tag": "span", "when": { "path": "state.theme", "equals": "velvet-dark" }, "children": [{ "text": "{{skin.messages.themeVelvetDark}}" }] },
+                          { "tag": "span", "when": { "path": "state.theme", "equals": "obsidian-light" }, "children": [{ "text": "{{skin.messages.themeObsidianLight}}" }] },
+                          { "tag": "span", "when": { "path": "state.theme", "equals": "sakura-light" }, "children": [{ "text": "{{skin.messages.themeSakuraLight}}" }] }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "part": "theme-popover",
+                        "children": [
+                          { "tag": "div", "part": "theme-group-label", "children": [{ "text": "{{skin.messages.themeGroupDark}}" }] },
+                          {
+                            "tag": "div",
+                            "part": "theme-grid",
+                            "children": [
+                              {
+                                "tag": "button",
+                                "part": "theme-card",
+                                "className": "is-obsidian-dark",
+                                "attributes": { "type": "button" },
+                                "events": { "click": "theme-obsidian-dark" },
+                                "children": [
+                                  { "tag": "span", "part": "theme-swatch", "className": "sw-obsidian-dark", "attributes": { "aria-hidden": "true" } },
+                                  { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeObsidianDark}}" }] }
+                                ]
+                              },
+                              {
+                                "tag": "button",
+                                "part": "theme-card",
+                                "className": "is-marine-dark",
+                                "attributes": { "type": "button" },
+                                "events": { "click": "theme-marine-dark" },
+                                "children": [
+                                  { "tag": "span", "part": "theme-swatch", "className": "sw-marine-dark", "attributes": { "aria-hidden": "true" } },
+                                  { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeMarineDark}}" }] }
+                                ]
+                              },
+                              {
+                                "tag": "button",
+                                "part": "theme-card",
+                                "className": "is-velvet-dark",
+                                "attributes": { "type": "button" },
+                                "events": { "click": "theme-velvet-dark" },
+                                "children": [
+                                  { "tag": "span", "part": "theme-swatch", "className": "sw-velvet-dark", "attributes": { "aria-hidden": "true" } },
+                                  { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeVelvetDark}}" }] }
+                                ]
+                              }
+                            ]
+                          },
+                          { "tag": "div", "part": "theme-group-label", "children": [{ "text": "{{skin.messages.themeGroupLight}}" }] },
+                          {
+                            "tag": "div",
+                            "part": "theme-grid",
+                            "children": [
+                              {
+                                "tag": "button",
+                                "part": "theme-card",
+                                "className": "is-obsidian-light",
+                                "attributes": { "type": "button" },
+                                "events": { "click": "theme-obsidian-light" },
+                                "children": [
+                                  { "tag": "span", "part": "theme-swatch", "className": "sw-obsidian-light", "attributes": { "aria-hidden": "true" } },
+                                  { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeObsidianLight}}" }] }
+                                ]
+                              },
+                              {
+                                "tag": "button",
+                                "part": "theme-card",
+                                "className": "is-coastal-light",
+                                "attributes": { "type": "button" },
+                                "events": { "click": "theme-coastal-light" },
+                                "children": [
+                                  { "tag": "span", "part": "theme-swatch", "className": "sw-coastal-light", "attributes": { "aria-hidden": "true" } },
+                                  { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeCoastalLight}}" }] }
+                                ]
+                              },
+                              {
+                                "tag": "button",
+                                "part": "theme-card",
+                                "className": "is-sakura-light",
+                                "attributes": { "type": "button" },
+                                "events": { "click": "theme-sakura-light" },
+                                "children": [
+                                  { "tag": "span", "part": "theme-swatch", "className": "sw-sakura-light", "attributes": { "aria-hidden": "true" } },
+                                  { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeSakuraLight}}" }] }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  { "widget": "app.skin-switcher", "part": "home-skin" },
+                  { "widget": "app.language-switcher", "part": "home-language" }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "main",
+            "part": "hero-main",
+            "children": [
+              {
+                "tag": "section",
+                "part": "hero-copy",
+                "children": [
+                  { "tag": "p", "part": "hero-eyebrow", "children": [{ "text": "{{skin.messages.heroEyebrow}}" }] },
+                  { "tag": "h1", "part": "hero-title", "children": [{ "text": "{{skin.messages.heroTitle}}" }] },
+                  { "tag": "p", "part": "hero-sub", "children": [{ "text": "{{skin.messages.heroSub}}" }] },
+                  { "widget": "home.server-announcement", "part": "announcement" }
+                ]
+              },
+              {
+                "tag": "section",
+                "part": "boarding-dock",
+                "children": [
+                  {
+                    "tag": "div",
+                    "part": "access-head",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "part": "access-info",
+                        "children": [
+                          { "tag": "p", "part": "access-eyebrow", "children": [{ "text": "{{skin.messages.accessEyebrow}}" }] },
+                          { "tag": "h2", "part": "access-title", "children": [{ "text": "{{skin.messages.accessTitle}}" }] },
+                          { "tag": "p", "part": "access-hint", "children": [{ "text": "{{skin.messages.accessHint}}" }] }
+                        ]
+                      },
+                      { "widget": "home.visitor-count", "part": "visitor-count" }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "part": "access-actions",
+                    "children": [
+                      { "widget": "home.connection-form", "part": "connection-form" },
+                      { "widget": "home.connection-status", "part": "status" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "footer",
+            "part": "footer",
+            "children": [
+              { "tag": "span", "children": [{ "text": "{{skin.messages.footerLine}}" }] },
+              { "widget": "home.social-links", "part": "social-links" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "atelier-voice",
+      "name": "{{skin.messages.voiceComponentName}}",
+      "page": "voice",
+      "mode": "surface",
+      "accessibleName": "{{skin.messages.voiceAccessibleName}}",
+      "permissions": [
+        "ui.surface.replace",
+        "session.status.read",
+        "session.invite.copy",
+        "servers.quickList.read",
+        "servers.quickList.switch",
+        "session.channels.read",
+        "session.members.read",
+        "session.memberAvatars.read",
+        "session.channel.join",
+        "chat.channel.read",
+        "chat.channel.send",
+        "audio.status.read",
+        "audio.microphone.control",
+        "audio.output.control",
+        "voice.connect",
+        "voice.disconnect",
+        "voice.whisper.status.read",
+        "voice.whisper.control",
+        "voice.screenShare.status.read",
+        "voice.screenShare.read",
+        "voice.screenShare.control"
+      ],
+      "state": {
+        "theme": "coastal-light"
+      },
+      "actions": {
+        "theme-coastal-light": { "type": "ui.setState", "args": { "key": "theme", "value": "coastal-light" } },
+        "theme-obsidian-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "obsidian-dark" } },
+        "theme-marine-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "marine-dark" } },
+        "theme-velvet-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "velvet-dark" } },
+        "theme-obsidian-light": { "type": "ui.setState", "args": { "key": "theme", "value": "obsidian-light" } },
+        "theme-sakura-light": { "type": "ui.setState", "args": { "key": "theme", "value": "sakura-light" } },
+        "join-share": { "type": "voice.joinScreenShare", "args": { "streamId": "{{stream.streamId}}" } },
+        "leave-share": { "type": "voice.leaveScreenShare", "args": {} },
+        "stop-share": { "type": "voice.stopScreenShare", "args": {} },
+        "copy-invite": { "type": "session.copyInviteLink", "args": {} }
+      },
+      "root": {
+        "tag": "div",
+        "part": "shell",
+        "children": [
+          { "tag": "span", "part": "theme-coastal-light", "when": { "path": "state.theme", "equals": "coastal-light" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-obsidian-dark", "when": { "path": "state.theme", "equals": "obsidian-dark" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-marine-dark", "when": { "path": "state.theme", "equals": "marine-dark" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-velvet-dark", "when": { "path": "state.theme", "equals": "velvet-dark" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-obsidian-light", "when": { "path": "state.theme", "equals": "obsidian-light" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "theme-sakura-light", "when": { "path": "state.theme", "equals": "sakura-light" }, "attributes": { "aria-hidden": "true" } },
+          {
+            "tag": "main",
+            "part": "body",
+            "children": [
+              {
+                "tag": "aside",
+                "part": "sidebar",
+                "children": [
+                  {
+                    "tag": "header",
+                    "part": "side-brand",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "part": "brand-lockup",
+                        "children": [
+                          {
+                            "tag": "span",
+                            "part": "brand-emblem",
+                            "attributes": { "aria-hidden": "true" },
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "attributes": {
+                                  "width": "16",
+                                  "height": "16",
+                                  "viewbox": "0 0 24 24",
+                                  "fill": "none",
+                                  "stroke": "currentColor",
+                                  "stroke-width": "2",
+                                  "stroke-linecap": "round",
+                                  "stroke-linejoin": "round"
+                                },
+                                "children": [
+                                  { "tag": "rect", "attributes": { "x": "3", "y": "4", "width": "7", "height": "16", "rx": "2.5" } },
+                                  { "tag": "rect", "attributes": { "x": "12.5", "y": "4", "width": "8.5", "height": "16", "rx": "2.5" } }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "part": "brand-text",
+                            "children": [
+                              { "tag": "span", "part": "brand-name", "children": [{ "text": "{{session.status.serverLabel}}" }] },
+                              { "tag": "span", "part": "brand-sub", "children": [{ "text": "{{session.status.userName}}" }] }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "span",
+                        "part": "live-pill",
+                        "children": [
+                          { "tag": "span", "part": "live-dot", "attributes": { "aria-hidden": "true" } },
+                          { "text": "{{skin.messages.onlineBadge}}" }
+                        ]
+                      }
+                    ]
+                  },
+                  { "widget": "voice.server-switcher", "part": "server-switcher" },
+                  { "widget": "voice.connection-status", "part": "connection-status" },
+                  {
+                    "tag": "div",
+                    "part": "sidebar-head",
+                    "children": [
+                      { "tag": "span", "part": "sidebar-kicker", "children": [{ "text": "{{skin.messages.channelsHeader}}" }] }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "part": "channel-scroll",
+                    "children": [
+                      {
+                        "widget": "voice.channel-tree",
+                        "part": "channel-tree",
+                        "options": {
+                          "layout": "default",
+                          "memberActions": true,
+                          "memberDragDrop": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "footer",
+                    "part": "left-dock",
+                    "children": [
+                      { "widget": "voice.whisper-controls", "part": "whisper-controls" },
+                      {
+                        "tag": "div",
+                        "part": "left-dock-row",
+                        "children": [
+                          { "widget": "voice.audio-controls", "part": "audio-controls" },
+                          {
+                            "widget": "voice.screen-share-start",
+                            "part": "screen-share-start",
+                            "when": { "path": "screenShare.status.active", "equals": false }
+                          },
+                          {
+                            "tag": "button",
+                            "part": "screen-share-stop",
+                            "when": { "path": "screenShare.status.active", "equals": true },
+                            "attributes": {
+                              "type": "button",
+                              "aria-pressed": "true",
+                              "aria-label": "{{skin.messages.stopScreenShare}}",
+                              "title": "{{skin.messages.stopScreenShare}}"
+                            },
+                            "events": { "click": "stop-share" },
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "part": "screen-share-stop-icon",
+                                "attributes": {
+                                  "width": "16",
+                                  "height": "16",
+                                  "viewbox": "0 0 24 24",
+                                  "fill": "none",
+                                  "stroke": "currentColor",
+                                  "stroke-width": "1.8",
+                                  "stroke-linecap": "round",
+                                  "stroke-linejoin": "round",
+                                  "aria-hidden": "true"
+                                },
+                                "children": [
+                                  { "tag": "path", "attributes": { "d": "M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4m4-4v13" } }
+                                ]
+                              },
+                              { "tag": "span", "children": [{ "text": "{{skin.messages.stopScreenShare}}" }] }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "section",
+                "part": "center",
+                "children": [
+                  {
+                    "tag": "header",
+                    "part": "center-top",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "part": "room-context",
+                        "children": [
+                          { "tag": "span", "part": "room-title", "children": [{ "text": "# {{session.status.channelName}}" }] }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "part": "header-right",
+                        "children": [
+                          { "widget": "voice.performance-panel", "part": "performance-panel", "options": { "screenShare": true } },
+                          { "widget": "voice.plugin-launcher", "part": "plugin-launcher" },
+                          {
+                            "tag": "button",
+                            "part": "invite-btn",
+                            "attributes": { "type": "button", "aria-label": "{{skin.messages.inviteLabel}}", "title": "{{skin.messages.inviteLabel}}" },
+                            "events": { "click": "copy-invite" },
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "attributes": {
+                                  "width": "14",
+                                  "height": "14",
+                                  "viewbox": "0 0 24 24",
+                                  "fill": "none",
+                                  "stroke": "currentColor",
+                                  "stroke-width": "2",
+                                  "stroke-linecap": "round",
+                                  "stroke-linejoin": "round",
+                                  "aria-hidden": "true"
+                                },
+                                "children": [
+                                  { "tag": "path", "attributes": { "d": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" } },
+                                  { "tag": "circle", "attributes": { "cx": "9", "cy": "7", "r": "4" } },
+                                  { "tag": "line", "attributes": { "x1": "19", "y1": "8", "x2": "19", "y2": "14" } },
+                                  { "tag": "line", "attributes": { "x1": "22", "y1": "11", "x2": "16", "y2": "11" } }
+                                ]
+                              },
+                              { "tag": "span", "children": [{ "text": "{{skin.messages.inviteLabel}}" }] }
+                            ]
+                          },
+                          {
+                            "tag": "details",
+                            "part": "theme-menu",
+                            "children": [
+                              {
+                                "tag": "summary",
+                                "part": "theme-trigger",
+                                "attributes": { "aria-label": "{{skin.messages.themeMenuTitle}}" },
+                                "children": [
+                                  { "tag": "span", "part": "theme-dot-active", "attributes": { "aria-hidden": "true" } },
+                                  { "tag": "span", "when": { "path": "state.theme", "equals": "coastal-light" }, "children": [{ "text": "{{skin.messages.themeCoastalLight}}" }] },
+                                  { "tag": "span", "when": { "path": "state.theme", "equals": "obsidian-dark" }, "children": [{ "text": "{{skin.messages.themeObsidianDark}}" }] },
+                                  { "tag": "span", "when": { "path": "state.theme", "equals": "marine-dark" }, "children": [{ "text": "{{skin.messages.themeMarineDark}}" }] },
+                                  { "tag": "span", "when": { "path": "state.theme", "equals": "velvet-dark" }, "children": [{ "text": "{{skin.messages.themeVelvetDark}}" }] },
+                                  { "tag": "span", "when": { "path": "state.theme", "equals": "obsidian-light" }, "children": [{ "text": "{{skin.messages.themeObsidianLight}}" }] },
+                                  { "tag": "span", "when": { "path": "state.theme", "equals": "sakura-light" }, "children": [{ "text": "{{skin.messages.themeSakuraLight}}" }] }
+                                ]
+                              },
+                              {
+                                "tag": "div",
+                                "part": "theme-popover",
+                                "children": [
+                                  { "tag": "div", "part": "theme-group-label", "children": [{ "text": "{{skin.messages.themeGroupDark}}" }] },
+                                  {
+                                    "tag": "div",
+                                    "part": "theme-grid",
+                                    "children": [
+                                      {
+                                        "tag": "button",
+                                        "part": "theme-card",
+                                        "className": "is-obsidian-dark",
+                                        "attributes": { "type": "button" },
+                                        "events": { "click": "theme-obsidian-dark" },
+                                        "children": [
+                                          { "tag": "span", "part": "theme-swatch", "className": "sw-obsidian-dark", "attributes": { "aria-hidden": "true" } },
+                                          { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeObsidianDark}}" }] }
+                                        ]
+                                      },
+                                      {
+                                        "tag": "button",
+                                        "part": "theme-card",
+                                        "className": "is-marine-dark",
+                                        "attributes": { "type": "button" },
+                                        "events": { "click": "theme-marine-dark" },
+                                        "children": [
+                                          { "tag": "span", "part": "theme-swatch", "className": "sw-marine-dark", "attributes": { "aria-hidden": "true" } },
+                                          { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeMarineDark}}" }] }
+                                        ]
+                                      },
+                                      {
+                                        "tag": "button",
+                                        "part": "theme-card",
+                                        "className": "is-velvet-dark",
+                                        "attributes": { "type": "button" },
+                                        "events": { "click": "theme-velvet-dark" },
+                                        "children": [
+                                          { "tag": "span", "part": "theme-swatch", "className": "sw-velvet-dark", "attributes": { "aria-hidden": "true" } },
+                                          { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeVelvetDark}}" }] }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  { "tag": "div", "part": "theme-group-label", "children": [{ "text": "{{skin.messages.themeGroupLight}}" }] },
+                                  {
+                                    "tag": "div",
+                                    "part": "theme-grid",
+                                    "children": [
+                                      {
+                                        "tag": "button",
+                                        "part": "theme-card",
+                                        "className": "is-obsidian-light",
+                                        "attributes": { "type": "button" },
+                                        "events": { "click": "theme-obsidian-light" },
+                                        "children": [
+                                          { "tag": "span", "part": "theme-swatch", "className": "sw-obsidian-light", "attributes": { "aria-hidden": "true" } },
+                                          { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeObsidianLight}}" }] }
+                                        ]
+                                      },
+                                      {
+                                        "tag": "button",
+                                        "part": "theme-card",
+                                        "className": "is-coastal-light",
+                                        "attributes": { "type": "button" },
+                                        "events": { "click": "theme-coastal-light" },
+                                        "children": [
+                                          { "tag": "span", "part": "theme-swatch", "className": "sw-coastal-light", "attributes": { "aria-hidden": "true" } },
+                                          { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeCoastalLight}}" }] }
+                                        ]
+                                      },
+                                      {
+                                        "tag": "button",
+                                        "part": "theme-card",
+                                        "className": "is-sakura-light",
+                                        "attributes": { "type": "button" },
+                                        "events": { "click": "theme-sakura-light" },
+                                        "children": [
+                                          { "tag": "span", "part": "theme-swatch", "className": "sw-sakura-light", "attributes": { "aria-hidden": "true" } },
+                                          { "tag": "span", "part": "theme-card-label", "children": [{ "text": "{{skin.messages.themeSakuraLight}}" }] }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          { "widget": "app.skin-switcher", "part": "voice-skin" },
+                          { "widget": "app.language-switcher", "part": "voice-language" },
+                          { "widget": "voice.disconnect-control", "part": "disconnect-control" }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "section",
+                    "part": "share-banner",
+                    "when": { "path": "screenShare.streams", "empty": false },
+                    "children": [
+                      {
+                        "tag": "div",
+                        "part": "share-banner-head",
+                        "children": [
+                          { "tag": "span", "part": "share-banner-title", "children": [{ "text": "{{skin.messages.shareHeading}}" }] },
+                          {
+                            "tag": "button",
+                            "part": "share-leave-btn",
+                            "when": { "path": "screenShare.status.viewing", "equals": true },
+                            "attributes": { "type": "button" },
+                            "events": { "click": "leave-share" },
+                            "children": [{ "text": "{{skin.messages.shareLeave}}" }]
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "part": "share-list",
+                        "children": [
+                          {
+                            "tag": "div",
+                            "part": "share-item",
+                            "repeat": { "path": "screenShare.streams", "as": "stream" },
+                            "children": [
+                              {
+                                "tag": "button",
+                                "part": "share-card",
+                                "attributes": { "type": "button" },
+                                "events": { "click": "join-share" },
+                                "children": [
+                                  {
+                                    "tag": "span",
+                                    "part": "share-card-top",
+                                    "children": [
+                                      { "tag": "span", "part": "share-owner", "children": [{ "text": "{{stream.ownerNickname}}" }] },
+                                      { "tag": "span", "part": "share-live", "children": [{ "text": "{{skin.messages.shareLive}}" }] }
+                                    ]
+                                  },
+                                  {
+                                    "tag": "span",
+                                    "part": "share-card-sub",
+                                    "children": [
+                                      { "tag": "span", "part": "share-name", "children": [{ "text": "{{stream.name}}" }] },
+                                      { "tag": "span", "part": "share-cta", "children": [{ "text": "{{skin.messages.shareWatch}}" }] }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  { "widget": "voice.screen-share-player", "part": "screen-share-player" },
+                  {
+                    "tag": "div",
+                    "part": "chat-area",
+                    "children": [
+                      { "widget": "voice.chat-panel", "part": "chat-panel" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

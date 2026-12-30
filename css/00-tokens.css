@@ -1,0 +1,448 @@
+/* ============================================================================
+   Atelier Gallery v1.0 — Built-in 6-Theme Token Matrix (Pure Declarative CSS)
+   Default preset: coastal-light (晴空浮岛)
+   ============================================================================ */
+:root {
+  color-scheme: light;
+  --skin-font-sans: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans SC", Arial, sans-serif;
+  --skin-text-xs: 11px;
+  --skin-text-sm: 12px;
+  --skin-text-md: 13px;
+  --skin-radius-sm: 10px;
+  --skin-radius-md: 14px;
+  --skin-radius-lg: 18px;
+
+  --skin-bg-backdrop:
+    radial-gradient(60% 60% at 18% 20%, rgba(147, 197, 253, 0.42), transparent 65%),
+    radial-gradient(56% 56% at 84% 78%, rgba(191, 219, 254, 0.34), transparent 65%),
+    linear-gradient(135deg, #e5eef9 0%, #f1f0eb 52%, #e4edf7 100%);
+  --skin-glass-blur: 28px;
+
+  --skin-canvas: #e5eef9;
+  --skin-surface: rgba(255, 255, 255, 0.84);
+  --skin-surface-sub: rgba(244, 248, 255, 0.72);
+  --skin-surface-elevated: rgba(255, 255, 255, 0.96);
+  --skin-island-side: rgba(255, 255, 255, 0.76);
+  --skin-island-center: rgba(255, 255, 255, 0.86);
+  --skin-island-border: rgba(255, 255, 255, 0.88);
+  --skin-island-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --skin-island-shadow: 0 4px 16px rgba(15, 23, 42, 0.05), 0 18px 46px rgba(15, 23, 42, 0.08);
+  --skin-popover-bg: rgba(255, 255, 255, 0.95);
+  --skin-popover-shadow: 0 18px 46px rgba(15, 23, 42, 0.16);
+
+  --skin-ink: #141a26;
+  --skin-ink-strong: #0b0f17;
+  --skin-muted: #525d70;
+  --skin-subtle: rgba(15, 23, 42, 0.048);
+  --skin-hover: rgba(37, 99, 235, 0.08);
+  --skin-line: rgba(15, 23, 42, 0.08);
+  --skin-line-strong: rgba(15, 23, 42, 0.16);
+  --skin-pill-bg: rgba(15, 23, 42, 0.05);
+
+  --skin-accent: #2563eb;
+  --skin-accent-hover: #1d4ed8;
+  --skin-accent-soft: rgba(37, 99, 235, 0.11);
+  --skin-accent-line: rgba(37, 99, 235, 0.30);
+  --skin-accent-glow: rgba(37, 99, 235, 0.22);
+
+  --skin-speaking-bg: rgba(37, 99, 235, 0.11);
+  --skin-speaking-border: rgba(37, 99, 235, 0.32);
+  --skin-speaking-ring: #2563eb;
+  --skin-speaking-glow: rgba(37, 99, 235, 0.24);
+  --skin-speaking-ink: #1d4ed8;
+
+  --skin-chat-other: rgba(255, 255, 255, 0.92);
+  --skin-chat-mine: rgba(219, 234, 254, 0.78);
+  --skin-chat-mine-border: rgba(37, 99, 235, 0.20);
+
+  --skin-danger-ink: #dc2626;
+  --skin-danger-soft: rgba(220, 38, 38, 0.11);
+  --skin-danger-border: rgba(220, 38, 38, 0.28);
+  --skin-away-bg: #fef3c7;
+  --skin-away-ink: #b45309;
+
+  --skin-track-bg: rgba(15, 23, 42, 0.16);
+  --skin-scroll-thumb: rgba(15, 23, 42, 0.24);
+  --skin-cta-bg: #141a26;
+  --skin-cta-fg: #ffffff;
+  --skin-cta-hover: #243044;
+}
+
+:root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-dark"]),
+:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-dark"]) {
+  color-scheme: dark;
+  --skin-bg-backdrop:
+    radial-gradient(62% 54% at 14% 12%, rgba(230, 168, 86, 0.08), transparent 68%),
+    radial-gradient(50% 60% at 88% 16%, rgba(217, 119, 87, 0.07), transparent 65%),
+    #0a0c10;
+  --skin-glass-blur: 0px;
+
+  --skin-canvas: #0a0c10;
+  --skin-surface: #141821;
+  --skin-surface-sub: #11141c;
+  --skin-surface-elevated: #1b202c;
+  --skin-island-side: #11141c;
+  --skin-island-center: #141821;
+  --skin-island-border: rgba(255, 255, 255, 0.075);
+  --skin-island-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --skin-island-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 20px 48px rgba(0, 0, 0, 0.44);
+  --skin-popover-bg: rgba(20, 24, 33, 0.96);
+  --skin-popover-shadow: 0 20px 50px rgba(0, 0, 0, 0.60);
+
+  --skin-ink: #f3f1ec;
+  --skin-ink-strong: #ffffff;
+  --skin-muted: #989eac;
+  --skin-subtle: rgba(255, 255, 255, 0.05);
+  --skin-hover: rgba(255, 255, 255, 0.08);
+  --skin-line: rgba(255, 255, 255, 0.08);
+  --skin-line-strong: rgba(255, 255, 255, 0.16);
+  --skin-pill-bg: rgba(255, 255, 255, 0.06);
+
+  --skin-accent: #e6a856;
+  --skin-accent-hover: #f0be74;
+  --skin-accent-soft: rgba(230, 168, 86, 0.14);
+  --skin-accent-line: rgba(230, 168, 86, 0.34);
+  --skin-accent-glow: rgba(230, 168, 86, 0.28);
+
+  --skin-speaking-bg: rgba(230, 168, 86, 0.14);
+  --skin-speaking-border: rgba(230, 168, 86, 0.38);
+  --skin-speaking-ring: #e6a856;
+  --skin-speaking-glow: rgba(230, 168, 86, 0.34);
+  --skin-speaking-ink: #f0be74;
+
+  --skin-chat-other: rgba(255, 255, 255, 0.055);
+  --skin-chat-mine: rgba(230, 168, 86, 0.14);
+  --skin-chat-mine-border: rgba(230, 168, 86, 0.26);
+
+  --skin-danger-ink: #f87171;
+  --skin-danger-soft: rgba(248, 113, 113, 0.15);
+  --skin-danger-border: rgba(248, 113, 113, 0.34);
+  --skin-away-bg: rgba(230, 168, 86, 0.18);
+  --skin-away-ink: #f0be74;
+
+  --skin-track-bg: rgba(255, 255, 255, 0.20);
+  --skin-scroll-thumb: rgba(255, 255, 255, 0.24);
+  --skin-cta-bg: #f3f1ec;
+  --skin-cta-fg: #12141a;
+  --skin-cta-hover: #ffffff;
+}
+
+:root:has([data-ws-plugin-part="atelier-voice.theme-marine-dark"]),
+:root:has([data-ws-plugin-part="atelier-home.theme-marine-dark"]) {
+  color-scheme: dark;
+  --skin-bg-backdrop:
+    radial-gradient(60% 60% at 15% 18%, rgba(59, 130, 246, 0.22), transparent 64%),
+    radial-gradient(52% 56% at 86% 80%, rgba(99, 102, 241, 0.16), transparent 64%),
+    linear-gradient(135deg, #070d18 0%, #0b1220 55%, #09101b 100%);
+  --skin-glass-blur: 28px;
+
+  --skin-canvas: #09101b;
+  --skin-surface: rgba(18, 26, 43, 0.82);
+  --skin-surface-sub: rgba(15, 22, 36, 0.76);
+  --skin-surface-elevated: rgba(22, 32, 52, 0.96);
+  --skin-island-side: rgba(15, 22, 36, 0.76);
+  --skin-island-center: rgba(18, 26, 43, 0.82);
+  --skin-island-border: rgba(255, 255, 255, 0.10);
+  --skin-island-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --skin-island-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), 0 24px 56px rgba(0, 0, 0, 0.48);
+  --skin-popover-bg: rgba(15, 22, 36, 0.95);
+  --skin-popover-shadow: 0 20px 52px rgba(0, 0, 0, 0.62);
+
+  --skin-ink: #edf2fb;
+  --skin-ink-strong: #ffffff;
+  --skin-muted: #93a3bc;
+  --skin-subtle: rgba(255, 255, 255, 0.055);
+  --skin-hover: rgba(96, 165, 250, 0.12);
+  --skin-line: rgba(255, 255, 255, 0.09);
+  --skin-line-strong: rgba(255, 255, 255, 0.18);
+  --skin-pill-bg: rgba(255, 255, 255, 0.065);
+
+  --skin-accent: #60a5fa;
+  --skin-accent-hover: #93c5fd;
+  --skin-accent-soft: rgba(96, 165, 250, 0.15);
+  --skin-accent-line: rgba(96, 165, 250, 0.34);
+  --skin-accent-glow: rgba(96, 165, 250, 0.30);
+
+  --skin-speaking-bg: rgba(96, 165, 250, 0.15);
+  --skin-speaking-border: rgba(96, 165, 250, 0.38);
+  --skin-speaking-ring: #60a5fa;
+  --skin-speaking-glow: rgba(96, 165, 250, 0.34);
+  --skin-speaking-ink: #93c5fd;
+
+  --skin-chat-other: rgba(255, 255, 255, 0.065);
+  --skin-chat-mine: rgba(59, 130, 246, 0.18);
+  --skin-chat-mine-border: rgba(96, 165, 250, 0.28);
+
+  --skin-danger-ink: #f87171;
+  --skin-danger-soft: rgba(248, 113, 113, 0.14);
+  --skin-danger-border: rgba(248, 113, 113, 0.34);
+  --skin-away-bg: rgba(96, 165, 250, 0.16);
+  --skin-away-ink: #93c5fd;
+
+  --skin-track-bg: rgba(255, 255, 255, 0.20);
+  --skin-scroll-thumb: rgba(148, 163, 184, 0.32);
+  --skin-cta-bg: #edf2fb;
+  --skin-cta-fg: #0b1220;
+  --skin-cta-hover: #ffffff;
+}
+
+:root:has([data-ws-plugin-part="atelier-voice.theme-velvet-dark"]),
+:root:has([data-ws-plugin-part="atelier-home.theme-velvet-dark"]) {
+  color-scheme: dark;
+  --skin-bg-backdrop:
+    radial-gradient(60% 56% at 16% 14%, rgba(167, 139, 250, 0.12), transparent 66%),
+    radial-gradient(50% 58% at 86% 80%, rgba(244, 114, 182, 0.09), transparent 64%),
+    #0b0912;
+  --skin-glass-blur: 0px;
+
+  --skin-canvas: #0b0912;
+  --skin-surface: #171324;
+  --skin-surface-sub: #13101d;
+  --skin-surface-elevated: #201a32;
+  --skin-island-side: #13101d;
+  --skin-island-center: #171324;
+  --skin-island-border: rgba(216, 180, 254, 0.10);
+  --skin-island-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --skin-island-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), 0 22px 52px rgba(0, 0, 0, 0.48);
+  --skin-popover-bg: rgba(23, 19, 36, 0.96);
+  --skin-popover-shadow: 0 20px 52px rgba(0, 0, 0, 0.62);
+
+  --skin-ink: #f3effa;
+  --skin-ink-strong: #ffffff;
+  --skin-muted: #a199b5;
+  --skin-subtle: rgba(216, 180, 254, 0.055);
+  --skin-hover: rgba(167, 139, 250, 0.11);
+  --skin-line: rgba(216, 180, 254, 0.09);
+  --skin-line-strong: rgba(216, 180, 254, 0.18);
+  --skin-pill-bg: rgba(255, 255, 255, 0.06);
+
+  --skin-accent: #a78bfa;
+  --skin-accent-hover: #c4b5fd;
+  --skin-accent-soft: rgba(167, 139, 250, 0.15);
+  --skin-accent-line: rgba(167, 139, 250, 0.34);
+  --skin-accent-glow: rgba(167, 139, 250, 0.30);
+
+  --skin-speaking-bg: rgba(167, 139, 250, 0.15);
+  --skin-speaking-border: rgba(167, 139, 250, 0.38);
+  --skin-speaking-ring: #a78bfa;
+  --skin-speaking-glow: rgba(167, 139, 250, 0.34);
+  --skin-speaking-ink: #c4b5fd;
+
+  --skin-chat-other: rgba(255, 255, 255, 0.055);
+  --skin-chat-mine: rgba(167, 139, 250, 0.16);
+  --skin-chat-mine-border: rgba(167, 139, 250, 0.28);
+
+  --skin-danger-ink: #fb7185;
+  --skin-danger-soft: rgba(251, 113, 133, 0.15);
+  --skin-danger-border: rgba(251, 113, 133, 0.34);
+  --skin-away-bg: rgba(167, 139, 250, 0.18);
+  --skin-away-ink: #c4b5fd;
+
+  --skin-track-bg: rgba(255, 255, 255, 0.18);
+  --skin-scroll-thumb: rgba(216, 180, 254, 0.26);
+  --skin-cta-bg: #f3effa;
+  --skin-cta-fg: #13101d;
+  --skin-cta-hover: #ffffff;
+}
+
+:root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-light"]),
+:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-light"]) {
+  color-scheme: light;
+  --skin-bg-backdrop:
+    radial-gradient(58% 48% at 15% 10%, rgba(192, 113, 36, 0.08), transparent 68%),
+    radial-gradient(48% 52% at 88% 14%, rgba(217, 134, 67, 0.07), transparent 65%),
+    #eae5dc;
+  --skin-glass-blur: 0px;
+
+  --skin-canvas: #eae5dc;
+  --skin-surface: #fcfaf6;
+  --skin-surface-sub: #f7f4ee;
+  --skin-surface-elevated: #ffffff;
+  --skin-island-side: #f7f4ee;
+  --skin-island-center: #fcfaf6;
+  --skin-island-border: rgba(28, 25, 22, 0.09);
+  --skin-island-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --skin-island-shadow: 0 2px 6px rgba(28, 25, 22, 0.05), 0 18px 40px rgba(28, 25, 22, 0.08);
+  --skin-popover-bg: rgba(252, 250, 246, 0.97);
+  --skin-popover-shadow: 0 18px 42px rgba(28, 25, 22, 0.14);
+
+  --skin-ink: #1e1a16;
+  --skin-ink-strong: #120f0c;
+  --skin-muted: #655e55;
+  --skin-subtle: rgba(28, 25, 22, 0.048);
+  --skin-hover: rgba(28, 25, 22, 0.07);
+  --skin-line: rgba(28, 25, 22, 0.09);
+  --skin-line-strong: rgba(28, 25, 22, 0.16);
+  --skin-pill-bg: rgba(28, 25, 22, 0.05);
+
+  --skin-accent: #b8651b;
+  --skin-accent-hover: #9f5414;
+  --skin-accent-soft: rgba(184, 101, 27, 0.11);
+  --skin-accent-line: rgba(184, 101, 27, 0.30);
+  --skin-accent-glow: rgba(184, 101, 27, 0.22);
+
+  --skin-speaking-bg: rgba(184, 101, 27, 0.11);
+  --skin-speaking-border: rgba(184, 101, 27, 0.32);
+  --skin-speaking-ring: #b8651b;
+  --skin-speaking-glow: rgba(184, 101, 27, 0.24);
+  --skin-speaking-ink: #9f5414;
+
+  --skin-chat-other: #f1ede5;
+  --skin-chat-mine: #f5e6d3;
+  --skin-chat-mine-border: rgba(184, 101, 27, 0.22);
+
+  --skin-danger-ink: #b91c1c;
+  --skin-danger-soft: rgba(185, 28, 28, 0.11);
+  --skin-danger-border: rgba(185, 28, 28, 0.28);
+  --skin-away-bg: #fef3c7;
+  --skin-away-ink: #9f5414;
+
+  --skin-track-bg: rgba(28, 25, 22, 0.18);
+  --skin-scroll-thumb: rgba(28, 25, 22, 0.24);
+  --skin-cta-bg: #1e1a16;
+  --skin-cta-fg: #fcfaf6;
+  --skin-cta-hover: #352e27;
+}
+
+:root:has([data-ws-plugin-part="atelier-voice.theme-sakura-light"]),
+:root:has([data-ws-plugin-part="atelier-home.theme-sakura-light"]) {
+  color-scheme: light;
+  --skin-bg-backdrop:
+    radial-gradient(60% 58% at 18% 18%, rgba(251, 207, 232, 0.48), transparent 66%),
+    radial-gradient(54% 56% at 84% 78%, rgba(254, 215, 170, 0.34), transparent 64%),
+    linear-gradient(135deg, #f8edf2 0%, #f7f1ee 52%, #f4ebf1 100%);
+  --skin-glass-blur: 28px;
+
+  --skin-canvas: #f8edf2;
+  --skin-surface: rgba(255, 253, 254, 0.86);
+  --skin-surface-sub: rgba(255, 248, 251, 0.78);
+  --skin-surface-elevated: rgba(255, 253, 254, 0.96);
+  --skin-island-side: rgba(255, 252, 254, 0.78);
+  --skin-island-center: rgba(255, 253, 254, 0.86);
+  --skin-island-border: rgba(255, 255, 255, 0.88);
+  --skin-island-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --skin-island-shadow: 0 4px 16px rgba(45, 20, 34, 0.05), 0 18px 46px rgba(45, 20, 34, 0.07);
+  --skin-popover-bg: rgba(255, 251, 253, 0.96);
+  --skin-popover-shadow: 0 18px 44px rgba(45, 20, 34, 0.14);
+
+  --skin-ink: #241620;
+  --skin-ink-strong: #170c14;
+  --skin-muted: #685360;
+  --skin-subtle: rgba(36, 22, 32, 0.048);
+  --skin-hover: rgba(192, 38, 105, 0.08);
+  --skin-line: rgba(36, 22, 32, 0.085);
+  --skin-line-strong: rgba(36, 22, 32, 0.16);
+  --skin-pill-bg: rgba(36, 22, 32, 0.05);
+
+  --skin-accent: #c02669;
+  --skin-accent-hover: #9d1d55;
+  --skin-accent-soft: rgba(192, 38, 105, 0.10);
+  --skin-accent-line: rgba(192, 38, 105, 0.30);
+  --skin-accent-glow: rgba(192, 38, 105, 0.22);
+
+  --skin-speaking-bg: rgba(192, 38, 105, 0.10);
+  --skin-speaking-border: rgba(192, 38, 105, 0.32);
+  --skin-speaking-ring: #db2777;
+  --skin-speaking-glow: rgba(219, 39, 119, 0.24);
+  --skin-speaking-ink: #b11d5c;
+
+  --skin-chat-other: rgba(255, 255, 255, 0.92);
+  --skin-chat-mine: rgba(251, 207, 232, 0.56);
+  --skin-chat-mine-border: rgba(192, 38, 105, 0.20);
+
+  --skin-danger-ink: #be123c;
+  --skin-danger-soft: rgba(190, 18, 60, 0.11);
+  --skin-danger-border: rgba(190, 18, 60, 0.28);
+  --skin-away-bg: #fce7f3;
+  --skin-away-ink: #b11d5c;
+
+  --skin-track-bg: rgba(36, 22, 32, 0.16);
+  --skin-scroll-thumb: rgba(36, 22, 32, 0.22);
+  --skin-cta-bg: #241620;
+  --skin-cta-fg: #fffafc;
+  --skin-cta-hover: #3c2535;
+}
+
+/* Hide invisible state-marker spans */
+[data-ws-plugin-part="atelier-home.theme-coastal-light"],
+[data-ws-plugin-part="atelier-home.theme-obsidian-dark"],
+[data-ws-plugin-part="atelier-home.theme-marine-dark"],
+[data-ws-plugin-part="atelier-home.theme-velvet-dark"],
+[data-ws-plugin-part="atelier-home.theme-obsidian-light"],
+[data-ws-plugin-part="atelier-home.theme-sakura-light"],
+[data-ws-plugin-part="atelier-voice.theme-coastal-light"],
+[data-ws-plugin-part="atelier-voice.theme-obsidian-dark"],
+[data-ws-plugin-part="atelier-voice.theme-marine-dark"],
+[data-ws-plugin-part="atelier-voice.theme-velvet-dark"],
+[data-ws-plugin-part="atelier-voice.theme-obsidian-light"],
+[data-ws-plugin-part="atelier-voice.theme-sakura-light"] {
+  display: none !important;
+}
+
+[data-ws-part="app"] {
+  font-family: var(--skin-font-sans);
+  color: var(--skin-ink);
+  background: var(--skin-canvas);
+}
+
+[data-ws-plugin-part="atelier-home.home"],
+[data-ws-plugin-part="atelier-voice.channel-scroll"],
+[data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"],
+[data-ws-plugin-part="atelier-voice.share-list"],
+[data-ws-part="voice.audio-settings"],
+[data-ws-part="voice.performance.panel"] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--skin-scroll-thumb) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  [data-ws-plugin-part="atelier-home.home"],
+  [data-ws-plugin-part="atelier-voice.channel-scroll"],
+  [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"],
+  [data-ws-plugin-part="atelier-voice.share-list"],
+  [data-ws-part="voice.audio-settings"],
+  [data-ws-part="voice.performance.panel"] {
+    scrollbar-width: auto;
+  }
+
+  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar,
+  [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar,
+  [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar,
+  [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar,
+  [data-ws-part="voice.audio-settings"]::-webkit-scrollbar,
+  [data-ws-part="voice.performance.panel"]::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar-track,
+  [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar-track,
+  [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar-track,
+  [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar-track,
+  [data-ws-part="voice.audio-settings"]::-webkit-scrollbar-track,
+  [data-ws-part="voice.performance.panel"]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar-thumb,
+  [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar-thumb,
+  [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar-thumb,
+  [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar-thumb,
+  [data-ws-part="voice.audio-settings"]::-webkit-scrollbar-thumb,
+  [data-ws-part="voice.performance.panel"]::-webkit-scrollbar-thumb {
+    background: var(--skin-scroll-thumb);
+    background-clip: padding-box;
+    border: 1px solid transparent;
+    border-radius: 999px;
+  }
+
+  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar-thumb:hover,
+  [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar-thumb:hover,
+  [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar-thumb:hover,
+  [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar-thumb:hover,
+  [data-ws-part="voice.audio-settings"]::-webkit-scrollbar-thumb:hover,
+  [data-ws-part="voice.performance.panel"]::-webkit-scrollbar-thumb:hover {
+    background: var(--skin-muted);
+    background-clip: padding-box;
+  }
+}

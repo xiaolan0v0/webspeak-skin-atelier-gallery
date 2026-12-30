@@ -1,0 +1,373 @@
+/* ============================================================================
+   3. BOTTOM-LEFT FLOATING CAPSULE DOCK — Audio, Accompaniment, Screen Share
+   ============================================================================ */
+[data-ws-plugin-part="atelier-voice.left-dock"] {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 25;
+  margin: 8px 10px 10px;
+  padding: 8px;
+  border-radius: var(--skin-radius-md);
+  border: 1px solid var(--skin-line);
+  background: var(--skin-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock-row"] {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  align-items: stretch;
+}
+
+[data-ws-plugin-part="atelier-voice.audio-controls"]:has([data-ws-part="voice.audio-dock"]),
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock"],
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions {
+  display: contents !important;
+}
+
+[data-ws-plugin-part="atelier-voice.audio-controls"]:not(:has([data-ws-part="voice.audio-dock"])) {
+  grid-column: 1 / -1;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone"] {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+  position: relative;
+  flex: none !important;
+  width: 100%;
+  min-width: 0;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output"] {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+  position: relative;
+  flex: none !important;
+  width: 100%;
+  min-width: 0;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone"] > button,
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output"] > button {
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone"] > button:not(.muted) {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+  filter: none !important;
+}
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone"] > button:not(.muted):not(:hover):not(:focus-visible) {
+  color: var(--skin-ink);
+  border-color: transparent;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.dock-audio-button:not(.accompaniment-toggle) {
+  grid-column: 5 / span 2;
+  grid-row: 1;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle {
+  grid-column: 1 / span 3;
+  grid-row: 2;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: var(--skin-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle::after {
+  content: "共享伴奏";
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle:lang(en)::after {
+  content: "Share Audio";
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle.active,
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.screen-share-stop"] {
+  border-color: var(--skin-accent);
+  background: var(--skin-accent);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle.active:hover:not(:disabled),
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle.active:focus-visible:not(:disabled),
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.screen-share-stop"]:hover:not(:disabled),
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.screen-share-stop"]:focus-visible:not(:disabled) {
+  border-color: var(--skin-accent);
+  background: var(--skin-accent);
+  color: #ffffff;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle.active:active:not(:disabled),
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.screen-share-stop"]:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle.active::after {
+  content: "停止伴奏";
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle.active:lang(en)::after {
+  content: "Stop Audio";
+}
+
+[data-ws-plugin-part="atelier-voice.screen-share-start"] {
+  grid-column: 4 / span 3;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 0 !important;
+}
+
+[data-ws-plugin-part="atelier-voice.screen-share-start"] button,
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.screen-share-stop"] {
+  grid-column: 4 / span 3;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: var(--skin-text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-ws-plugin-part="atelier-voice.screen-share-stop-icon"] {
+  flex: 0 0 auto;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock"] .desktop-audio-dock-copy {
+  display: none;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] button {
+  border-radius: var(--skin-radius-sm);
+  border: 1px solid transparent;
+  background: var(--skin-island-center);
+  color: var(--skin-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] button:hover:not(:disabled),
+[data-ws-plugin-part="atelier-voice.left-dock"] button:focus-visible:not(:disabled) {
+  border-color: var(--skin-accent-line);
+  background: var(--skin-hover);
+  color: var(--skin-accent);
+  transform: translateY(-1px);
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] button:disabled {
+  transform: none;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] button.muted {
+  border-color: var(--skin-danger-border);
+  background: var(--skin-danger-soft);
+  color: var(--skin-danger-ink);
+  box-shadow: none;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone-panel"],
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output-panel"] {
+  border-radius: var(--skin-radius-md);
+  background: var(--skin-popover-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--skin-island-border);
+  color: var(--skin-ink);
+  box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow);
+  width: 224px !important;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box !important;
+  bottom: calc(100% + 10px) !important;
+  z-index: 60 !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone-panel"] {
+  left: 0 !important;
+  right: auto !important;
+  transform: translateY(6px) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone"]:hover [data-ws-part="voice.audio-dock.microphone-panel"],
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone"]:focus-within [data-ws-part="voice.audio-dock.microphone-panel"] {
+  transform: translateY(0) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone-panel"]::after {
+  left: 34px !important;
+  right: auto !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone-panel"] .dock-slider-heading,
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output-panel"] .dock-slider-heading,
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone-panel"] .dock-switch-row {
+  color: var(--skin-ink);
+  white-space: nowrap;
+  gap: 8px;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone-panel"] select.noise-suppression-level {
+  color: var(--skin-ink);
+  background: var(--skin-subtle);
+  border-color: var(--skin-line-strong);
+  min-width: 78px;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider-heading strong {
+  color: var(--skin-ink) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-switch-row strong,
+[data-ws-plugin-part="atelier-voice.left-dock"] .noise-suppression-toggle strong,
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-switch-row > span {
+  color: var(--skin-ink) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-switch-row input:checked,
+[data-ws-plugin-part="atelier-voice.left-dock"] .noise-suppression-toggle input:checked {
+  border-color: var(--skin-accent) !important;
+  background: var(--skin-accent) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output-panel"] {
+  left: 50% !important;
+  right: auto !important;
+  transform: translate(-50%, 6px) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output"]:hover [data-ws-part="voice.audio-dock.output-panel"],
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output"]:focus-within [data-ws-part="voice.audio-dock.output-panel"] {
+  transform: translate(-50%, 0) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output-panel"]::after {
+  left: 50% !important;
+  right: auto !important;
+}
+
+/* Accessible Range Sliders (22px hit target + 3px hairline track + accent fill) */
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider,
+[data-ws-part="voice.audio-settings"] .settings-range,
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"],
+[data-ws-part="app"] .member-volume input[type="range"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider:focus:not(:focus-visible),
+[data-ws-part="voice.audio-settings"] .settings-range:focus:not(:focus-visible),
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"]:focus:not(:focus-visible),
+[data-ws-part="app"] .member-volume input[type="range"]:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider::-webkit-slider-runnable-track,
+[data-ws-part="voice.audio-settings"] .settings-range::-webkit-slider-runnable-track,
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-webkit-slider-runnable-track,
+[data-ws-part="app"] .member-volume input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(
+    to right,
+    var(--skin-accent) 0%,
+    var(--skin-accent) var(--ws-range-progress, 0%),
+    var(--skin-track-bg) var(--ws-range-progress, 0%),
+    var(--skin-track-bg) 100%
+  ) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider::-webkit-slider-thumb,
+[data-ws-part="voice.audio-settings"] .settings-range::-webkit-slider-thumb,
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-webkit-slider-thumb,
+[data-ws-part="app"] .member-volume input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 11px !important;
+  height: 11px !important;
+  margin-top: -4px !important;
+  border-radius: 50% !important;
+  background: var(--skin-ink-strong) !important;
+  border: 2px solid var(--skin-surface-elevated) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important;
+  transition: transform 120ms ease !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider:hover::-webkit-slider-thumb,
+[data-ws-part="voice.audio-settings"] .settings-range:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider::-moz-range-track,
+[data-ws-part="voice.audio-settings"] .settings-range::-moz-range-track,
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-moz-range-track,
+[data-ws-part="app"] .member-volume input[type="range"]::-moz-range-track {
+  height: 3px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--skin-track-bg) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider::-moz-range-progress,
+[data-ws-part="voice.audio-settings"] .settings-range::-moz-range-progress,
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-moz-range-progress,
+[data-ws-part="app"] .member-volume input[type="range"]::-moz-range-progress {
+  height: 3px !important;
+  border-radius: 999px !important;
+  background: var(--skin-accent) !important;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider::-moz-range-thumb,
+[data-ws-part="voice.audio-settings"] .settings-range::-moz-range-thumb,
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"]::-moz-range-thumb,
+[data-ws-part="app"] .member-volume input[type="range"]::-moz-range-thumb {
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 50% !important;
+  background: var(--skin-ink-strong) !important;
+  border: 2px solid var(--skin-surface-elevated) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important;
+}

@@ -1,0 +1,79 @@
+/* ============================================================================
+   7. ACCESSIBILITY — Focus Indicators, Reduced Motion, Forced Colors
+   ============================================================================ */
+[data-ws-part="app"] button:focus-visible,
+[data-ws-part="app"] summary:focus-visible,
+[data-ws-part="app"] a:focus-visible,
+[data-ws-part="app"] input:focus-visible,
+[data-ws-part="app"] select:focus-visible,
+[data-ws-part="app"] textarea:focus-visible,
+[data-ws-part="app"] [role="button"]:focus-visible,
+[data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider:focus-visible,
+[data-ws-part="voice.audio-settings"] .settings-range:focus-visible,
+[data-ws-part="voice.context-menu"] .menu-volume input[type="range"]:focus-visible,
+[data-ws-part="app"] .member-volume input[type="range"]:focus-visible {
+  outline: 2px solid var(--skin-accent) !important;
+  outline-offset: 2px !important;
+}
+
+[data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.composer"] input:focus,
+[data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.composer"] input:focus-visible,
+[data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.composer"] textarea:focus,
+[data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.composer"] textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ws-plugin-part="atelier-home.connection-form"] [data-ws-part="home.connect"]:hover:not(:disabled),
+  [data-ws-plugin-part="atelier-home.theme-card"]:hover,
+  [data-ws-plugin-part="atelier-voice.theme-card"]:hover {
+    transform: none;
+  }
+
+  [data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone-panel"] {
+    transform: translateY(0) !important;
+    transition: opacity 80ms linear !important;
+  }
+
+  [data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output-panel"] {
+    transform: translate(-50%, 0) !important;
+    transition: opacity 80ms linear !important;
+  }
+
+  [data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider:hover::-webkit-slider-thumb,
+  [data-ws-part="voice.audio-settings"] .settings-range:hover::-webkit-slider-thumb {
+    transform: none;
+  }
+
+  [data-ws-plugin-part="atelier-voice.left-dock"] button,
+  [data-ws-plugin-part="atelier-voice.left-dock"] button:hover,
+  [data-ws-plugin-part="atelier-voice.left-dock"] button:active {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-ws-plugin-part="atelier-voice.sidebar"],
+  [data-ws-plugin-part="atelier-voice.center"] {
+    border: 1px solid CanvasText;
+  }
+
+  [data-ws-plugin-part="atelier-voice.channel-tree"] [data-ws-part="voice.channel-tree.node"][data-current="true"] > [data-ws-part="voice.channel-tree.line"] > [data-ws-part="voice.channel-tree.row"] {
+    border: 1px solid Highlight;
+    border-left: 3px solid Highlight;
+  }
+
+  [data-ws-plugin-part="atelier-voice.left-dock"] button,
+  [data-ws-plugin-part="atelier-voice.header-right"] button,
+  [data-ws-plugin-part="atelier-voice.share-card"] {
+    border: 1px solid ButtonText;
+  }
+
+  [data-ws-plugin-part="atelier-voice.left-dock"] .dock-slider::-webkit-slider-thumb,
+  [data-ws-part="voice.audio-settings"] .settings-range::-webkit-slider-thumb {
+    background: Highlight !important;
+    border: 2px solid Canvas !important;
+  }
+}
