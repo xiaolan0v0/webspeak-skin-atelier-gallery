@@ -86,3 +86,18 @@
     width: min(350px, calc(100vw - 28px)) !important;
   }
 }
+
+@media (max-width: 560px) {
+  :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] {
+    overflow-y: auto !important;
+  }
+
+  :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="skin.menu"],
+  :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="language.menu"] {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin-top: 6px !important;
+  }
+}

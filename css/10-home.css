@@ -214,8 +214,7 @@
   justify-content: flex-start !important;
   flex-wrap: nowrap !important;
   gap: 8px !important;
-  overflow-y: auto !important;
-  overflow-x: visible !important;
+  overflow: visible !important;
   z-index: 63 !important;
   pointer-events: auto !important;
   background: transparent !important;
@@ -256,13 +255,69 @@
   box-shadow: none;
 }
 
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-skin-switcher [data-ws-part="skin.trigger"] svg:last-child,
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .join-language-switcher [data-ws-part="language.trigger"] svg:last-child {
+  transform: rotate(90deg);
+}
+
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="skin.menu"],
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="language.menu"] {
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  max-width: 244px !important;
-  z-index: 80 !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: auto !important;
+  right: calc(100% + 26px) !important;
+  left: auto !important;
+  width: min(240px, calc(100vw - 308px)) !important;
+  min-width: 204px !important;
+  max-width: min(260px, calc(100vw - 308px)) !important;
+  max-height: min(420px, calc(100dvh - 100px)) !important;
+  overflow-y: auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 4px !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--skin-island-border) !important;
+  background: var(--skin-popover-bg) !important;
+  background-image: none !important;
+  color: var(--skin-ink) !important;
+  box-shadow: var(--skin-island-highlight), var(--skin-popover-shadow) !important;
+  backdrop-filter: blur(26px) !important;
+  -webkit-backdrop-filter: blur(26px) !important;
+  z-index: 90 !important;
+}
+
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="skin.option"],
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="language.option"] {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--skin-ink);
+  font-family: var(--skin-font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-sizing: border-box;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="skin.option"]:hover,
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="language.option"]:hover {
+  border-color: var(--skin-accent-line);
+  background: var(--skin-hover);
+  color: var(--skin-accent);
+}
+
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="skin.option"].selected,
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="skin.option"][aria-selected="true"],
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="language.option"].selected,
+:root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] [data-ws-part="language.option"][aria-selected="true"] {
+  border-color: var(--skin-accent-line);
+  background: var(--skin-accent-soft);
+  color: var(--skin-accent);
 }
 
 :root:has([data-ws-plugin-part="atelier-home-theme.drawer-open"]) [data-ws-part="home.header-tools"] > .header-note,
