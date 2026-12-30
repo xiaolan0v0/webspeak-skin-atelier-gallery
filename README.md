@@ -26,12 +26,6 @@
 - `build.py`：本地打包脚本（依赖 Python 3 + Pillow + 本机 Chrome 生成 `preview.webp`，并自动更新 `skin.json`）。
 - `LICENSE`：MIT 开源协议。
 
-## 发布到官方皮肤商店
-
-1. 运行 `python build.py`，确认 `dist/atelier.gallery.wskin` 与 `skin.json` 中的 `version`、`minAppVersion`、`sha256` 一致。
-2. 提交并打不可变版本标签（如 `v1.0.0`）后推送到 GitHub。
-3. 在 `Huddle-Up-Forge/webspeak-skins` 的 `index.json` 中提交 PR，登记 `id: "atelier.gallery"` 与本仓库地址。
-
 ## 许可
 
 MIT License
