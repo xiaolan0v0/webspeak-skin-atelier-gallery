@@ -69,7 +69,7 @@
 }
 
 :root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-dark"]),
-:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-dark"]) {
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-obsidian-dark"]) {
   color-scheme: dark;
   --skin-bg-backdrop:
     radial-gradient(62% 54% at 14% 12%, rgba(230, 168, 86, 0.08), transparent 68%),
@@ -128,7 +128,7 @@
 }
 
 :root:has([data-ws-plugin-part="atelier-voice.theme-marine-dark"]),
-:root:has([data-ws-plugin-part="atelier-home.theme-marine-dark"]) {
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-marine-dark"]) {
   color-scheme: dark;
   --skin-bg-backdrop:
     radial-gradient(60% 60% at 15% 18%, rgba(59, 130, 246, 0.22), transparent 64%),
@@ -187,7 +187,7 @@
 }
 
 :root:has([data-ws-plugin-part="atelier-voice.theme-velvet-dark"]),
-:root:has([data-ws-plugin-part="atelier-home.theme-velvet-dark"]) {
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-velvet-dark"]) {
   color-scheme: dark;
   --skin-bg-backdrop:
     radial-gradient(60% 56% at 16% 14%, rgba(167, 139, 250, 0.12), transparent 66%),
@@ -246,7 +246,7 @@
 }
 
 :root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-light"]),
-:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-light"]) {
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-obsidian-light"]) {
   color-scheme: light;
   --skin-bg-backdrop:
     radial-gradient(58% 48% at 15% 10%, rgba(192, 113, 36, 0.08), transparent 68%),
@@ -305,7 +305,7 @@
 }
 
 :root:has([data-ws-plugin-part="atelier-voice.theme-sakura-light"]),
-:root:has([data-ws-plugin-part="atelier-home.theme-sakura-light"]) {
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-sakura-light"]) {
   color-scheme: light;
   --skin-bg-backdrop:
     radial-gradient(60% 58% at 18% 18%, rgba(251, 207, 232, 0.48), transparent 66%),
@@ -364,12 +364,12 @@
 }
 
 /* Hide invisible state-marker spans */
-[data-ws-plugin-part="atelier-home.theme-coastal-light"],
-[data-ws-plugin-part="atelier-home.theme-obsidian-dark"],
-[data-ws-plugin-part="atelier-home.theme-marine-dark"],
-[data-ws-plugin-part="atelier-home.theme-velvet-dark"],
-[data-ws-plugin-part="atelier-home.theme-obsidian-light"],
-[data-ws-plugin-part="atelier-home.theme-sakura-light"],
+[data-ws-plugin-part="atelier-home-theme.theme-coastal-light"],
+[data-ws-plugin-part="atelier-home-theme.theme-obsidian-dark"],
+[data-ws-plugin-part="atelier-home-theme.theme-marine-dark"],
+[data-ws-plugin-part="atelier-home-theme.theme-velvet-dark"],
+[data-ws-plugin-part="atelier-home-theme.theme-obsidian-light"],
+[data-ws-plugin-part="atelier-home-theme.theme-sakura-light"],
 [data-ws-plugin-part="atelier-voice.theme-coastal-light"],
 [data-ws-plugin-part="atelier-voice.theme-obsidian-dark"],
 [data-ws-plugin-part="atelier-voice.theme-marine-dark"],
@@ -385,7 +385,7 @@
   background: var(--skin-canvas);
 }
 
-[data-ws-plugin-part="atelier-home.home"],
+[data-ws-part="home"],
 [data-ws-plugin-part="atelier-voice.channel-scroll"],
 [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"],
 [data-ws-plugin-part="atelier-voice.share-list"],
@@ -396,7 +396,7 @@
 }
 
 @supports not (scrollbar-color: auto) {
-  [data-ws-plugin-part="atelier-home.home"],
+  [data-ws-part="home"],
   [data-ws-plugin-part="atelier-voice.channel-scroll"],
   [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"],
   [data-ws-plugin-part="atelier-voice.share-list"],
@@ -405,7 +405,7 @@
     scrollbar-width: auto;
   }
 
-  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar,
+  [data-ws-part="home"]::-webkit-scrollbar,
   [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar,
   [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar,
   [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar,
@@ -415,7 +415,7 @@
     height: 5px;
   }
 
-  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar-track,
+  [data-ws-part="home"]::-webkit-scrollbar-track,
   [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar-track,
   [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar-track,
   [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar-track,
@@ -424,7 +424,7 @@
     background: transparent;
   }
 
-  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar-thumb,
+  [data-ws-part="home"]::-webkit-scrollbar-thumb,
   [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar-thumb,
   [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar-thumb,
   [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar-thumb,
@@ -436,7 +436,7 @@
     border-radius: 999px;
   }
 
-  [data-ws-plugin-part="atelier-home.home"]::-webkit-scrollbar-thumb:hover,
+  [data-ws-part="home"]::-webkit-scrollbar-thumb:hover,
   [data-ws-plugin-part="atelier-voice.channel-scroll"]::-webkit-scrollbar-thumb:hover,
   [data-ws-plugin-part="atelier-voice.chat-area"] [data-ws-part="voice.chat.messages"]::-webkit-scrollbar-thumb:hover,
   [data-ws-plugin-part="atelier-voice.share-list"]::-webkit-scrollbar-thumb:hover,

@@ -2,22 +2,11 @@
   "defaultLocale": "zh-CN",
   "locales": {
     "zh-CN": {
-      "home": {
-        "brandName": "Atelier"
-      },
       "messages": {
-        "brandName": "Atelier",
-        "homeComponentName": "浮岛画廊首页",
-        "homeAccessibleName": "浮岛画廊连接页",
+        "homeThemeComponentName": "浮岛画廊配色切换",
+        "homeThemeAccessibleName": "切换首页配色",
         "voiceComponentName": "浮岛画廊工作台",
         "voiceAccessibleName": "浮岛画廊语音工作台",
-        "heroEyebrow": "ATELIER · FLOATING VOICE LOUNGE",
-        "heroTitle": "简约通透，专注每一次连麦。",
-        "heroSub": "双浮岛玻璃画廊视觉皮肤，内置 6 套昼夜主题无缝热切换，完整保留 WebSpeak 全部原生功能。",
-        "accessEyebrow": "CONNECT",
-        "accessTitle": "连接语音服务器",
-        "accessHint": "填写服务器与昵称即可进入频道，保留全部原版连接选项",
-        "footerLine": "Atelier Gallery · Standard Open Skin for WebSpeak",
         "onlineBadge": "在线",
         "channelsHeader": "语音频道",
         "inviteLabel": "邀请",
@@ -38,22 +27,11 @@
       }
     },
     "en": {
-      "home": {
-        "brandName": "Atelier"
-      },
       "messages": {
-        "brandName": "Atelier",
-        "homeComponentName": "Atelier Gallery Home",
-        "homeAccessibleName": "Atelier Voice Connection Page",
+        "homeThemeComponentName": "Atelier Theme Switcher",
+        "homeThemeAccessibleName": "Switch homepage theme",
         "voiceComponentName": "Atelier Gallery Workspace",
         "voiceAccessibleName": "Atelier Voice Workspace",
-        "heroEyebrow": "ATELIER · FLOATING VOICE LOUNGE",
-        "heroTitle": "Calm, airy, built for voice.",
-        "heroSub": "A two-island floating gallery skin with 6 built-in day/night themes. Visual-only — all native WebSpeak features preserved.",
-        "accessEyebrow": "CONNECT",
-        "accessTitle": "Connect to Server",
-        "accessHint": "Enter your server details and nickname with all native connection options intact",
-        "footerLine": "Atelier Gallery · Standard Open Skin for WebSpeak",
         "onlineBadge": "Online",
         "channelsHeader": "CHANNELS",
         "inviteLabel": "Invite",

@@ -38,15 +38,13 @@
 }
 
 @media (max-width: 820px) {
-  [data-ws-plugin-part="atelier-home.topbar"],
-  [data-ws-plugin-part="atelier-home.hero-main"],
-  [data-ws-plugin-part="atelier-home.footer"] {
-    padding-left: 16px;
-    padding-right: 16px;
+  [data-ws-part="home.join-card"] {
+    padding: 20px 18px;
   }
 
-  [data-ws-plugin-part="atelier-home.boarding-dock"] {
-    padding: 16px;
+  [data-ws-plugin-part="atelier-home-theme.theme-dock"] {
+    right: 12px;
+    bottom: 12px;
   }
 
   [data-ws-plugin-part="atelier-voice.shell"] {

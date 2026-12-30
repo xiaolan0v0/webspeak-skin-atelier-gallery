@@ -64,6 +64,18 @@
   min-width: 0;
 }
 
+[data-ws-plugin-part="atelier-voice.brand-emblem"] {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--skin-accent-soft);
+  border: 1px solid var(--skin-accent-line);
+  color: var(--skin-accent);
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 28px;
+}
+
 [data-ws-plugin-part="atelier-voice.brand-text"] {
   display: flex;
   flex-direction: column;
@@ -525,13 +537,13 @@
 }
 
 /* Declarative 6-Theme <details> Switcher */
-[data-ws-plugin-part="atelier-home.theme-menu"],
+[data-ws-plugin-part="atelier-home-theme.theme-menu"],
 [data-ws-plugin-part="atelier-voice.theme-menu"] {
   position: relative;
   display: inline-block;
 }
 
-[data-ws-plugin-part="atelier-home.theme-trigger"],
+[data-ws-plugin-part="atelier-home-theme.theme-trigger"],
 [data-ws-plugin-part="atelier-voice.theme-trigger"] {
   list-style: none;
   display: inline-flex;
@@ -552,27 +564,27 @@
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-[data-ws-plugin-part="atelier-home.theme-trigger"] {
+[data-ws-plugin-part="atelier-home-theme.theme-trigger"] {
   min-height: 32px;
   background: var(--skin-island-center);
   box-shadow: var(--skin-island-highlight);
 }
 
-[data-ws-plugin-part="atelier-home.theme-trigger"]::-webkit-details-marker,
+[data-ws-plugin-part="atelier-home-theme.theme-trigger"]::-webkit-details-marker,
 [data-ws-plugin-part="atelier-voice.theme-trigger"]::-webkit-details-marker {
   display: none;
 }
 
-[data-ws-plugin-part="atelier-home.theme-trigger"]:hover,
+[data-ws-plugin-part="atelier-home-theme.theme-trigger"]:hover,
 [data-ws-plugin-part="atelier-voice.theme-trigger"]:hover,
-[data-ws-plugin-part="atelier-home.theme-menu"][open] > [data-ws-plugin-part="atelier-home.theme-trigger"],
+[data-ws-plugin-part="atelier-home-theme.theme-menu"][open] > [data-ws-plugin-part="atelier-home-theme.theme-trigger"],
 [data-ws-plugin-part="atelier-voice.theme-menu"][open] > [data-ws-plugin-part="atelier-voice.theme-trigger"] {
   border-color: var(--skin-accent-line);
   background: var(--skin-accent-soft);
   color: var(--skin-accent);
 }
 
-[data-ws-plugin-part="atelier-home.theme-dot-active"],
+[data-ws-plugin-part="atelier-home-theme.theme-dot-active"],
 [data-ws-plugin-part="atelier-voice.theme-dot-active"] {
   width: 9px;
   height: 9px;
@@ -582,7 +594,7 @@
   flex: 0 0 9px;
 }
 
-[data-ws-plugin-part="atelier-home.theme-popover"],
+[data-ws-plugin-part="atelier-home-theme.theme-popover"],
 [data-ws-plugin-part="atelier-voice.theme-popover"] {
   position: absolute;
   right: 0;
@@ -601,7 +613,7 @@
   gap: 8px;
 }
 
-[data-ws-plugin-part="atelier-home.theme-group-label"],
+[data-ws-plugin-part="atelier-home-theme.theme-group-label"],
 [data-ws-plugin-part="atelier-voice.theme-group-label"] {
   font-size: 11px;
   font-weight: 700;
@@ -609,14 +621,14 @@
   padding: 2px 2px 0;
 }
 
-[data-ws-plugin-part="atelier-home.theme-grid"],
+[data-ws-plugin-part="atelier-home-theme.theme-grid"],
 [data-ws-plugin-part="atelier-voice.theme-grid"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 
-[data-ws-plugin-part="atelier-home.theme-card"],
+[data-ws-plugin-part="atelier-home-theme.theme-card"],
 [data-ws-plugin-part="atelier-voice.theme-card"] {
   padding: 6px;
   border-radius: 11px;
@@ -631,14 +643,14 @@
   transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
 }
 
-[data-ws-plugin-part="atelier-home.theme-card"]:hover,
+[data-ws-plugin-part="atelier-home-theme.theme-card"]:hover,
 [data-ws-plugin-part="atelier-voice.theme-card"]:hover {
   border-color: var(--skin-accent-line);
   background: var(--skin-hover);
   transform: translateY(-1px);
 }
 
-[data-ws-plugin-part="atelier-home.theme-card-label"],
+[data-ws-plugin-part="atelier-home-theme.theme-card-label"],
 [data-ws-plugin-part="atelier-voice.theme-card-label"] {
   font-size: 11px;
   font-weight: 600;
@@ -648,7 +660,7 @@
   max-width: 100%;
 }
 
-[data-ws-plugin-part="atelier-home.theme-swatch"],
+[data-ws-plugin-part="atelier-home-theme.theme-swatch"],
 [data-ws-plugin-part="atelier-voice.theme-swatch"] {
   width: 100%;
   height: 26px;
@@ -657,44 +669,44 @@
   display: block;
 }
 
-[data-ws-plugin-part="atelier-home.theme-swatch"].sw-obsidian-dark,
+[data-ws-plugin-part="atelier-home-theme.theme-swatch"].sw-obsidian-dark,
 [data-ws-plugin-part="atelier-voice.theme-swatch"].sw-obsidian-dark {
   background: linear-gradient(135deg, #0a0c10 0%, #1b202c 68%, #e6a856 100%);
 }
-[data-ws-plugin-part="atelier-home.theme-swatch"].sw-marine-dark,
+[data-ws-plugin-part="atelier-home-theme.theme-swatch"].sw-marine-dark,
 [data-ws-plugin-part="atelier-voice.theme-swatch"].sw-marine-dark {
   background: linear-gradient(135deg, #070d18 0%, #121a2b 68%, #60a5fa 100%);
 }
-[data-ws-plugin-part="atelier-home.theme-swatch"].sw-velvet-dark,
+[data-ws-plugin-part="atelier-home-theme.theme-swatch"].sw-velvet-dark,
 [data-ws-plugin-part="atelier-voice.theme-swatch"].sw-velvet-dark {
   background: linear-gradient(135deg, #0b0912 0%, #201a32 68%, #a78bfa 100%);
 }
-[data-ws-plugin-part="atelier-home.theme-swatch"].sw-obsidian-light,
+[data-ws-plugin-part="atelier-home-theme.theme-swatch"].sw-obsidian-light,
 [data-ws-plugin-part="atelier-voice.theme-swatch"].sw-obsidian-light {
   background: linear-gradient(135deg, #eae5dc 0%, #fcfaf6 68%, #b8651b 100%);
 }
-[data-ws-plugin-part="atelier-home.theme-swatch"].sw-coastal-light,
+[data-ws-plugin-part="atelier-home-theme.theme-swatch"].sw-coastal-light,
 [data-ws-plugin-part="atelier-voice.theme-swatch"].sw-coastal-light {
   background: linear-gradient(135deg, #e5eef9 0%, #ffffff 68%, #2563eb 100%);
 }
-[data-ws-plugin-part="atelier-home.theme-swatch"].sw-sakura-light,
+[data-ws-plugin-part="atelier-home-theme.theme-swatch"].sw-sakura-light,
 [data-ws-plugin-part="atelier-voice.theme-swatch"].sw-sakura-light {
   background: linear-gradient(135deg, #f8edf2 0%, #fffdfe 68%, #c02669 100%);
 }
 
 /* Active Theme Card Highlight */
 :root:has([data-ws-plugin-part="atelier-voice.theme-coastal-light"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-coastal-light,
-:root:has([data-ws-plugin-part="atelier-home.theme-coastal-light"]) [data-ws-plugin-part="atelier-home.theme-card"].is-coastal-light,
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-coastal-light"]) [data-ws-plugin-part="atelier-home-theme.theme-card"].is-coastal-light,
 :root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-dark"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-obsidian-dark,
-:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-dark"]) [data-ws-plugin-part="atelier-home.theme-card"].is-obsidian-dark,
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-obsidian-dark"]) [data-ws-plugin-part="atelier-home-theme.theme-card"].is-obsidian-dark,
 :root:has([data-ws-plugin-part="atelier-voice.theme-marine-dark"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-marine-dark,
-:root:has([data-ws-plugin-part="atelier-home.theme-marine-dark"]) [data-ws-plugin-part="atelier-home.theme-card"].is-marine-dark,
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-marine-dark"]) [data-ws-plugin-part="atelier-home-theme.theme-card"].is-marine-dark,
 :root:has([data-ws-plugin-part="atelier-voice.theme-velvet-dark"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-velvet-dark,
-:root:has([data-ws-plugin-part="atelier-home.theme-velvet-dark"]) [data-ws-plugin-part="atelier-home.theme-card"].is-velvet-dark,
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-velvet-dark"]) [data-ws-plugin-part="atelier-home-theme.theme-card"].is-velvet-dark,
 :root:has([data-ws-plugin-part="atelier-voice.theme-obsidian-light"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-obsidian-light,
-:root:has([data-ws-plugin-part="atelier-home.theme-obsidian-light"]) [data-ws-plugin-part="atelier-home.theme-card"].is-obsidian-light,
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-obsidian-light"]) [data-ws-plugin-part="atelier-home-theme.theme-card"].is-obsidian-light,
 :root:has([data-ws-plugin-part="atelier-voice.theme-sakura-light"]) [data-ws-plugin-part="atelier-voice.theme-card"].is-sakura-light,
-:root:has([data-ws-plugin-part="atelier-home.theme-sakura-light"]) [data-ws-plugin-part="atelier-home.theme-card"].is-sakura-light {
+:root:has([data-ws-plugin-part="atelier-home-theme.theme-sakura-light"]) [data-ws-plugin-part="atelier-home-theme.theme-card"].is-sakura-light {
   border-color: var(--skin-accent);
   background: var(--skin-accent-soft);
   color: var(--skin-accent);

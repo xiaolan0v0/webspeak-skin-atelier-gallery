@@ -25,8 +25,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-ws-plugin-part="atelier-home.connection-form"] [data-ws-part="home.connect"]:hover:not(:disabled),
-  [data-ws-plugin-part="atelier-home.theme-card"]:hover,
+  [data-ws-part="home"] [data-ws-part="home.connect"]:hover:not(:disabled),
+  [data-ws-plugin-part="atelier-home-theme.theme-card"]:hover,
   [data-ws-plugin-part="atelier-voice.theme-card"]:hover {
     transform: none;
   }
