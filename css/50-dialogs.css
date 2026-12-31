@@ -387,6 +387,62 @@
   background: var(--skin-cta-hover) !important;
 }
 
+/* Screen Share Settings Modal Internal Contrast Alignment */
+[data-ws-part="voice.screen-share-settings"] h2,
+[data-ws-part="voice.screen-share-settings"] h3,
+[data-ws-part="voice.screen-share-settings"] strong {
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-part="voice.screen-share-settings"] small,
+[data-ws-part="voice.screen-share-settings"] p,
+[data-ws-part="voice.screen-share-settings"] label {
+  color: var(--skin-muted) !important;
+}
+
+[data-ws-part="voice.screen-share-settings"] select,
+[data-ws-part="voice.screen-share-settings"] input:not([type="checkbox"]) {
+  background: var(--skin-subtle) !important;
+  color: var(--skin-ink) !important;
+  border: 1px solid var(--skin-line-strong) !important;
+  border-radius: 10px !important;
+}
+
+[data-ws-part="voice.screen-share-settings"] select option {
+  background: var(--skin-surface-elevated);
+  color: var(--skin-ink);
+}
+
+[data-ws-part="voice.screen-share-settings"] .close-button,
+[data-ws-part="voice.screen-share-settings"] .screen-share-settings-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50% !important;
+  border: 1px solid var(--skin-line) !important;
+  background: var(--skin-pill-bg) !important;
+  color: var(--skin-muted) !important;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+[data-ws-part="voice.screen-share-settings"] .close-button:hover,
+[data-ws-part="voice.screen-share-settings"] .screen-share-settings-close:hover {
+  background: var(--skin-hover) !important;
+  color: var(--skin-ink-strong) !important;
+}
+
+[data-ws-part="voice.screen-share-settings"] .text-button {
+  color: var(--skin-muted) !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+}
+
+[data-ws-part="voice.screen-share-settings"] .text-button:hover {
+  color: var(--skin-ink-strong) !important;
+  background: var(--skin-hover) !important;
+}
+
 [data-ws-part="auth.password.title"] {
   font-family: var(--skin-font-sans);
   font-weight: 700;

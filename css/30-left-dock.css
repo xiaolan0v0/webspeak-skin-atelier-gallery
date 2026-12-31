@@ -142,6 +142,15 @@
   min-height: 0 !important;
 }
 
+/* Hide duplicate bottom-left "共享屏幕" while right rail is expanded (it stays in the right rail) */
+[data-ws-plugin-part="atelier-voice.shell"]:not(:has([data-ws-plugin-part="atelier-voice.right-rail-collapsed"])) [data-ws-plugin-part="atelier-voice.screen-share-start"] {
+  display: none !important;
+}
+
+[data-ws-plugin-part="atelier-voice.shell"]:not(:has([data-ws-plugin-part="atelier-voice.right-rail-collapsed"])) [data-ws-plugin-part="atelier-voice.left-dock-row"]:not(:has([data-ws-plugin-part="atelier-voice.screen-share-stop"])) .desktop-audio-dock-actions > button.accompaniment-toggle {
+  grid-column: 1 / -1;
+}
+
 [data-ws-plugin-part="atelier-voice.screen-share-start"] button,
 [data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.screen-share-stop"] {
   grid-column: 4 / span 3;

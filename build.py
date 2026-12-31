@@ -17,14 +17,15 @@ DIST = os.path.join(BASE, 'dist')
 SRC_OUT = os.path.join(BASE, 'src')
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 MIN_APP_VERSION = '0.3.5'
 SKIN_ID = 'atelier.gallery'
 SKIN_NAME = '浮岛画廊 Atelier'
 AUTHOR = 'xiaolan0v0'
 SKIN_DESC = (
-    '通用中性双浮岛玻璃画廊皮肤（纯视觉改动，零服务端补丁，保留 WebSpeak 全部原生功能）：'
+    '通用中性三浮岛玻璃画廊皮肤（纯视觉改动，零服务端补丁，保留 WebSpeak 全部原生功能）：'
     '内置 6 套昼夜配色热切换（晴空浮岛、暮色暗夜、星夜深海、绛紫霓暮、暖岩白昼、樱雾晚霞），'
+    '新增参考日间模式Pro的可收起右侧语音状态栏（频道成员卡片、快捷工具、插件入口与底部诊断状态卡），'
     '主题色发言强调、统一左下音控坞、圆角聊天气泡与修复右键调度菜单。'
 )
 
@@ -72,10 +73,10 @@ def generate_preview(out_webp):
         linear-gradient(135deg, #e5eef9 0%, #f1f0eb 52%, #e4edf7 100%);
       color: #141a26;
       font-family: "Microsoft YaHei", sans-serif;
-      padding: 12px;
+      padding: 10px;
       display: grid;
-      grid-template-columns: 184px 1fr;
-      gap: 10px;
+      grid-template-columns: 150px 1fr 164px;
+      gap: 8px;
     }
     .isl {
       border-radius: 14px;
@@ -134,15 +135,14 @@ def generate_preview(out_webp):
         <div class="top">
           <span class="room"># 大厅</span>
           <div class="tools">
-            <span class="tp">插件</span>
-            <span class="tp">邀请</span>
             <span class="tp">● 晴空浮岛</span>
             <span class="tp">ZH</span>
+            <span class="tp">◫</span>
             <span class="tp ex">退出</span>
           </div>
         </div>
         <div class="msgs">
-          <div class="bbl">标准通用版双浮岛皮肤 · 完整保留原版全部功能与插件入口。</div>
+          <div class="bbl">三浮岛玻璃画廊 · 新增可收起右侧语音栏（频道成员、快捷工具、插件与诊断）。</div>
           <div class="bbl me">内置 6 套昼夜主题无缝切换，零服务端补丁即传即用。
             <div class="swatches">
               <i class="sw" style="background:linear-gradient(135deg,#0a0c10,#e6a856)"></i>
@@ -156,6 +156,21 @@ def generate_preview(out_webp):
         </div>
         <div class="comp"><span>发送消息到 # 大厅…</span><span class="send">➤</span></div>
       </section>
+      <aside class="isl side" style="padding:10px;">
+        <div>
+          <div class="brand" style="padding-bottom:8px;border-bottom:1px solid rgba(15,23,42,0.07);margin-bottom:8px;">
+            <div class="bl" style="font-size:11px;">语音状态</div>
+            <span class="pill" style="font-size:8.5px;">● 在线</span>
+          </div>
+          <div class="kicker">频道成员 · 大厅</div>
+          <div class="mem spk" style="margin-left:0;"><span class="av a2">A</span><span>Alex · 发言中</span></div>
+          <div class="mem" style="margin-left:0;"><span class="av">你</span><span>访客</span></div>
+          <div class="kicker" style="margin-top:8px;">快捷工具</div>
+          <div class="ch" style="font-size:9.5px;">复制邀请链接</div>
+          <div class="ch" style="font-size:9.5px;background:rgba(15,23,42,0.03);">应用库 / 插件</div>
+        </div>
+        <div class="ch" style="margin:0;font-size:9px;display:flex;justify-content:space-between;background:rgba(37,99,235,0.08);color:#2563eb;"><span>语音已连接</span><span>18 ms</span></div>
+      </aside>
     </body></html>'''
 
     with tempfile.TemporaryDirectory() as td:

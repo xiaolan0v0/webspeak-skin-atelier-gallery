@@ -253,9 +253,11 @@
         "voice.screenShare.control"
       ],
       "state": {
-        "theme": "coastal-light"
+        "theme": "coastal-light",
+        "rail": true
       },
       "actions": {
+        "toggle-right-rail": { "type": "ui.toggleState", "args": { "key": "rail" } },
         "theme-coastal-light": { "type": "ui.setState", "args": { "key": "theme", "value": "coastal-light" } },
         "theme-obsidian-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "obsidian-dark" } },
         "theme-marine-dark": { "type": "ui.setState", "args": { "key": "theme", "value": "marine-dark" } },
@@ -277,6 +279,7 @@
           { "tag": "span", "part": "theme-velvet-dark", "when": { "path": "state.theme", "equals": "velvet-dark" }, "attributes": { "aria-hidden": "true" } },
           { "tag": "span", "part": "theme-obsidian-light", "when": { "path": "state.theme", "equals": "obsidian-light" }, "attributes": { "aria-hidden": "true" } },
           { "tag": "span", "part": "theme-sakura-light", "when": { "path": "state.theme", "equals": "sakura-light" }, "attributes": { "aria-hidden": "true" } },
+          { "tag": "span", "part": "right-rail-collapsed", "when": { "path": "state.rail", "equals": false }, "attributes": { "aria-hidden": "true" } },
           {
             "tag": "main",
             "part": "body",
@@ -440,37 +443,6 @@
                         "tag": "div",
                         "part": "header-right",
                         "children": [
-                          { "widget": "voice.performance-panel", "part": "performance-panel", "options": { "screenShare": true } },
-                          { "widget": "voice.plugin-launcher", "part": "plugin-launcher" },
-                          {
-                            "tag": "button",
-                            "part": "invite-btn",
-                            "attributes": { "type": "button", "aria-label": "{{skin.messages.inviteLabel}}", "title": "{{skin.messages.inviteLabel}}" },
-                            "events": { "click": "copy-invite" },
-                            "children": [
-                              {
-                                "tag": "svg",
-                                "attributes": {
-                                  "width": "14",
-                                  "height": "14",
-                                  "viewbox": "0 0 24 24",
-                                  "fill": "none",
-                                  "stroke": "currentColor",
-                                  "stroke-width": "2",
-                                  "stroke-linecap": "round",
-                                  "stroke-linejoin": "round",
-                                  "aria-hidden": "true"
-                                },
-                                "children": [
-                                  { "tag": "path", "attributes": { "d": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" } },
-                                  { "tag": "circle", "attributes": { "cx": "9", "cy": "7", "r": "4" } },
-                                  { "tag": "line", "attributes": { "x1": "19", "y1": "8", "x2": "19", "y2": "14" } },
-                                  { "tag": "line", "attributes": { "x1": "22", "y1": "11", "x2": "16", "y2": "11" } }
-                                ]
-                              },
-                              { "tag": "span", "children": [{ "text": "{{skin.messages.inviteLabel}}" }] }
-                            ]
-                          },
                           {
                             "tag": "details",
                             "part": "theme-menu",
@@ -579,6 +551,36 @@
                           },
                           { "widget": "app.skin-switcher", "part": "voice-skin" },
                           { "widget": "app.language-switcher", "part": "voice-language" },
+                          {
+                            "tag": "button",
+                            "part": "right-rail-toggle",
+                            "attributes": {
+                              "type": "button",
+                              "aria-label": "{{skin.messages.toggleRightRailLabel}}",
+                              "title": "{{skin.messages.toggleRightRailLabel}}"
+                            },
+                            "events": { "click": "toggle-right-rail" },
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "attributes": {
+                                  "width": "15",
+                                  "height": "15",
+                                  "viewbox": "0 0 24 24",
+                                  "fill": "none",
+                                  "stroke": "currentColor",
+                                  "stroke-width": "2",
+                                  "stroke-linecap": "round",
+                                  "stroke-linejoin": "round",
+                                  "aria-hidden": "true"
+                                },
+                                "children": [
+                                  { "tag": "rect", "attributes": { "x": "3", "y": "4", "width": "18", "height": "16", "rx": "2.5" } },
+                                  { "tag": "line", "attributes": { "x1": "15", "y1": "4", "x2": "15", "y2": "20" } }
+                                ]
+                              }
+                            ]
+                          },
                           { "widget": "voice.disconnect-control", "part": "disconnect-control" }
                         ]
                       }
@@ -649,6 +651,173 @@
                     "part": "chat-area",
                     "children": [
                       { "widget": "voice.chat-panel", "part": "chat-panel" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "aside",
+                "part": "right-rail",
+                "attributes": { "aria-label": "{{skin.messages.rightRailTitle}}" },
+                "children": [
+                  {
+                    "tag": "header",
+                    "part": "right-head",
+                    "children": [
+                      {
+                        "tag": "div",
+                        "part": "right-title-group",
+                        "children": [
+                          {
+                            "tag": "svg",
+                            "attributes": {
+                              "width": "16",
+                              "height": "16",
+                              "viewbox": "0 0 24 24",
+                              "fill": "none",
+                              "stroke": "currentColor",
+                              "stroke-width": "2",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round",
+                              "aria-hidden": "true"
+                            },
+                            "children": [
+                              { "tag": "path", "attributes": { "d": "M22 12h-4l-3 9L9 3l-3 9H2" } }
+                            ]
+                          },
+                          { "tag": "span", "part": "right-title", "children": [{ "text": "{{skin.messages.rightRailTitle}}" }] }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "part": "right-head-actions",
+                        "children": [
+                          {
+                            "tag": "span",
+                            "part": "right-online-pill",
+                            "children": [
+                              { "tag": "span", "part": "right-online-dot", "attributes": { "aria-hidden": "true" } },
+                              { "text": "{{skin.messages.onlineBadge}}" }
+                            ]
+                          },
+                          {
+                            "tag": "button",
+                            "part": "right-close-btn",
+                            "attributes": {
+                              "type": "button",
+                              "aria-label": "{{skin.messages.closeRightRailLabel}}",
+                              "title": "{{skin.messages.closeRightRailLabel}}"
+                            },
+                            "events": { "click": "toggle-right-rail" },
+                            "children": [
+                              {
+                                "tag": "svg",
+                                "attributes": {
+                                  "width": "14",
+                                  "height": "14",
+                                  "viewbox": "0 0 24 24",
+                                  "fill": "none",
+                                  "stroke": "currentColor",
+                                  "stroke-width": "2.2",
+                                  "stroke-linecap": "round",
+                                  "stroke-linejoin": "round",
+                                  "aria-hidden": "true"
+                                },
+                                "children": [
+                                  { "tag": "line", "attributes": { "x1": "6", "y1": "6", "x2": "18", "y2": "18" } },
+                                  { "tag": "line", "attributes": { "x1": "18", "y1": "6", "x2": "6", "y2": "18" } }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "part": "right-scroll",
+                    "children": [
+                      {
+                        "tag": "section",
+                        "part": "right-members-section",
+                        "children": [
+                          {
+                            "tag": "div",
+                            "part": "right-section-head",
+                            "children": [
+                              { "tag": "span", "part": "right-section-label", "children": [{ "text": "{{skin.messages.channelMembersLabel}}" }] },
+                              { "tag": "strong", "part": "right-section-channel", "children": [{ "text": "{{session.status.channelName}}" }] }
+                            ]
+                          },
+                          {
+                            "widget": "voice.member-cards",
+                            "part": "member-cards",
+                            "options": { "memberActions": true, "screenShare": true }
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "section",
+                        "part": "right-tools-section",
+                        "children": [
+                          {
+                            "tag": "div",
+                            "part": "right-section-head",
+                            "children": [
+                              { "tag": "span", "part": "right-section-label", "children": [{ "text": "{{skin.messages.quickToolsLabel}}" }] }
+                            ]
+                          },
+                          {
+                            "tag": "div",
+                            "part": "right-tools-list",
+                            "children": [
+                              {
+                                "tag": "button",
+                                "part": "invite-btn",
+                                "attributes": {
+                                  "type": "button",
+                                  "aria-label": "{{skin.messages.inviteButtonLabel}}",
+                                  "title": "{{skin.messages.inviteButtonLabel}}"
+                                },
+                                "events": { "click": "copy-invite" },
+                                "children": [
+                                  {
+                                    "tag": "svg",
+                                    "attributes": {
+                                      "width": "15",
+                                      "height": "15",
+                                      "viewbox": "0 0 24 24",
+                                      "fill": "none",
+                                      "stroke": "currentColor",
+                                      "stroke-width": "2",
+                                      "stroke-linecap": "round",
+                                      "stroke-linejoin": "round",
+                                      "aria-hidden": "true"
+                                    },
+                                    "children": [
+                                      { "tag": "path", "attributes": { "d": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" } },
+                                      { "tag": "circle", "attributes": { "cx": "9", "cy": "7", "r": "4" } },
+                                      { "tag": "line", "attributes": { "x1": "19", "y1": "8", "x2": "19", "y2": "14" } },
+                                      { "tag": "line", "attributes": { "x1": "22", "y1": "11", "x2": "16", "y2": "11" } }
+                                    ]
+                                  },
+                                  { "tag": "span", "children": [{ "text": "{{skin.messages.inviteButtonLabel}}" }] }
+                                ]
+                              },
+                              { "widget": "voice.plugin-launcher", "part": "plugin-launcher", "options": { "pluginPresentation": "drawer-side" } },
+                              { "widget": "voice.plugin-rail", "part": "plugin-rail" }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "footer",
+                    "part": "right-footer",
+                    "children": [
+                      { "widget": "voice.performance-panel", "part": "performance-panel", "options": { "screenShare": true } }
                     ]
                   }
                 ]

@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "atelier.gallery",
   "name": "浮岛画廊 Atelier",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "xiaolan0v0",
   "license": "MIT",
   "minAppVersion": "0.3.5",
-  "description": "通用中性双浮岛玻璃画廊皮肤（纯视觉改动，零服务端补丁，保留 WebSpeak 全部原生功能）：内置 6 套昼夜配色热切换（晴空浮岛、暮色暗夜、星夜深海、绛紫霓暮、暖岩白昼、樱雾晚霞），主题色发言强调、统一左下音控坞、圆角聊天气泡与修复右键调度菜单。",
+  "description": "通用中性三浮岛玻璃画廊皮肤（纯视觉改动，零服务端补丁，保留 WebSpeak 全部原生功能）：内置 6 套昼夜配色热切换（晴空浮岛、暮色暗夜、星夜深海、绛紫霓暮、暖岩白昼、樱雾晚霞），新增参考日间模式Pro的可收起右侧语音状态栏（频道成员卡片、快捷工具、插件入口与底部诊断状态卡），主题色发言强调、统一左下音控坞、圆角聊天气泡与修复右键调度菜单。",
   "package": {
-    "ref": "v1.0.0",
+    "ref": "v1.1.0",
     "path": "dist/atelier.gallery.wskin",
-    "sha256": "5bc6eaf3e4cadd0f948f0671bd209d143ae4588ae20e0618a3d72d3c63fc9365"
+    "sha256": "72de883831c4217e7ee8b766ddb43bbad754223fdb51065e43bdb25f8e3fced8"
   }
 }

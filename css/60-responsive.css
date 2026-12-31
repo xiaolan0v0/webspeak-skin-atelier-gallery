@@ -1,17 +1,15 @@
 /* ============================================================================
-   6. RESPONSIVE — 2-Island Non-Fullscreen, Tablet & Mobile
+   6. RESPONSIVE — 3-Island Non-Fullscreen, Tablet & Mobile
    ============================================================================ */
-@media (max-width: 1200px) {
-  [data-ws-plugin-part="atelier-voice.header-right"] .performance-trigger small {
-    display: none !important;
-  }
-}
-
-@media (max-width: 1024px) {
+@media (max-width: 1160px) {
   [data-ws-plugin-part="atelier-voice.body"] {
     padding: 10px;
     gap: 10px;
-    grid-template-columns: 228px minmax(0, 1fr);
+    grid-template-columns: 216px minmax(0, 1fr) 244px;
+  }
+
+  [data-ws-plugin-part="atelier-voice.shell"]:has([data-ws-plugin-part="atelier-voice.right-rail-collapsed"]) [data-ws-plugin-part="atelier-voice.body"] {
+    grid-template-columns: 216px minmax(0, 1fr);
   }
 
   [data-ws-plugin-part="atelier-voice.center-top"] {
@@ -32,8 +30,44 @@
     width: 204px !important;
   }
 
-  [data-ws-plugin-part="atelier-voice.center-top"] [data-ws-part="voice.performance.panel"] {
-    width: min(356px, calc(100vw - 24px)) !important;
+  [data-ws-plugin-part="atelier-voice.right-footer"] [data-ws-part="voice.performance.panel"] {
+    width: min(340px, calc(100vw - 24px)) !important;
+  }
+}
+
+@media (max-width: 960px) {
+  [data-ws-plugin-part="atelier-voice.shell"] {
+    overflow-y: auto;
+  }
+
+  [data-ws-plugin-part="atelier-voice.body"],
+  [data-ws-plugin-part="atelier-voice.shell"]:has([data-ws-plugin-part="atelier-voice.right-rail-collapsed"]) [data-ws-plugin-part="atelier-voice.body"] {
+    grid-template-columns: 1fr;
+    padding: 8px;
+    gap: 10px;
+    overflow: visible;
+    flex: 0 0 auto;
+  }
+
+  [data-ws-plugin-part="atelier-voice.sidebar"] {
+    max-height: 360px;
+  }
+
+  [data-ws-plugin-part="atelier-voice.center"] {
+    min-height: 440px;
+  }
+
+  [data-ws-plugin-part="atelier-voice.right-rail"] {
+    max-height: 440px;
+  }
+
+  [data-ws-plugin-part="atelier-voice.right-footer"] [data-ws-part="voice.performance.panel"] {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    width: min(350px, calc(100vw - 28px)) !important;
   }
 }
 
@@ -56,34 +90,6 @@
   [data-ws-plugin-part="atelier-home-theme.theme-dock"] {
     right: 12px;
     bottom: 12px;
-  }
-
-  [data-ws-plugin-part="atelier-voice.shell"] {
-    overflow-y: auto;
-  }
-
-  [data-ws-plugin-part="atelier-voice.body"] {
-    grid-template-columns: 1fr;
-    padding: 8px;
-    gap: 10px;
-    overflow: visible;
-    flex: 0 0 auto;
-  }
-
-  [data-ws-plugin-part="atelier-voice.sidebar"] {
-    max-height: 380px;
-  }
-
-  [data-ws-plugin-part="atelier-voice.center"] {
-    min-height: 460px;
-  }
-
-  [data-ws-plugin-part="atelier-voice.center-top"] [data-ws-part="voice.performance.panel"] {
-    position: fixed !important;
-    top: 64px !important;
-    right: 14px !important;
-    left: auto !important;
-    width: min(350px, calc(100vw - 28px)) !important;
   }
 }
 

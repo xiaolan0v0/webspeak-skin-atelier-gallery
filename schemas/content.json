@@ -26,7 +26,13 @@
         "themeMarineDark": "星夜深海",
         "themeVelvetDark": "绛紫霓暮",
         "themeObsidianLight": "暖岩白昼",
-        "themeSakuraLight": "樱雾晚霞"
+        "themeSakuraLight": "樱雾晚霞",
+        "rightRailTitle": "语音状态",
+        "channelMembersLabel": "频道成员",
+        "quickToolsLabel": "快捷工具",
+        "toggleRightRailLabel": "展开或收起右侧语音栏",
+        "closeRightRailLabel": "收起右侧栏",
+        "inviteButtonLabel": "复制邀请链接"
       }
     },
     "en": {
@@ -54,7 +60,13 @@
         "themeMarineDark": "Marine Dark",
         "themeVelvetDark": "Velvet Dark",
         "themeObsidianLight": "Warm Stone",
-        "themeSakuraLight": "Sakura Mist"
+        "themeSakuraLight": "Sakura Mist",
+        "rightRailTitle": "Voice",
+        "channelMembersLabel": "Channel members",
+        "quickToolsLabel": "Quick tools",
+        "toggleRightRailLabel": "Toggle right voice panel",
+        "closeRightRailLabel": "Collapse panel",
+        "inviteButtonLabel": "Copy invite link"
       }
     }
   }
