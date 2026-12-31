@@ -17,16 +17,16 @@ DIST = os.path.join(BASE, 'dist')
 SRC_OUT = os.path.join(BASE, 'src')
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 
-VERSION = '1.1.0'
-MIN_APP_VERSION = '0.3.5'
+VERSION = '1.2.0'
+MIN_APP_VERSION = '0.3.8'
 SKIN_ID = 'atelier.gallery'
 SKIN_NAME = '浮岛画廊 Atelier'
 AUTHOR = 'xiaolan0v0'
 SKIN_DESC = (
     '通用中性三浮岛玻璃画廊皮肤（纯视觉改动，零服务端补丁，保留 WebSpeak 全部原生功能）：'
     '内置 6 套昼夜配色热切换（晴空浮岛、暮色暗夜、星夜深海、绛紫霓暮、暖岩白昼、樱雾晚霞），'
-    '新增参考日间模式Pro的可收起右侧语音状态栏（频道成员卡片、快捷工具、插件入口与底部诊断状态卡），'
-    '主题色发言强调、统一左下音控坞、圆角聊天气泡与修复右键调度菜单。'
+    '参照日间模式Pro将插件窗口与屏幕共享收纳进中间舞台标签页，还原清爽单栏聊天区；'
+    '右侧语音栏底部提供外观与语言切换区与诊断卡，左下音控坞支持共享伴奏与退出并排操作。'
 )
 
 
@@ -128,22 +128,16 @@ def generate_preview(out_webp):
         </div>
         <div class="dock">
           <div class="dr1"><div class="dk">MIC</div><div class="dk">SPK</div><div class="dk">SET</div></div>
-          <div class="dr2"><div class="dk">共享伴奏</div><div class="dk">共享屏幕</div></div>
+          <div class="dr2"><div class="dk">共享伴奏</div><div class="dk" style="background:rgba(220,38,38,0.11);color:#dc2626;">退出</div></div>
         </div>
       </aside>
       <section class="isl center">
         <div class="top">
           <span class="room"># 大厅</span>
-          <div class="tools">
-            <span class="tp">● 晴空浮岛</span>
-            <span class="tp">ZH</span>
-            <span class="tp">◫</span>
-            <span class="tp ex">退出</span>
-          </div>
         </div>
         <div class="msgs">
-          <div class="bbl">三浮岛玻璃画廊 · 新增可收起右侧语音栏（频道成员、快捷工具、插件与诊断）。</div>
-          <div class="bbl me">内置 6 套昼夜主题无缝切换，零服务端补丁即传即用。
+          <div class="bbl">清爽单栏聊天区 · 插件与屏幕共享按日间模式Pro标签页在舞台内停靠切换。</div>
+          <div class="bbl me">6 套昼夜配色、皮肤与语言移至右栏底部，退出移至左下音控坞。
             <div class="swatches">
               <i class="sw" style="background:linear-gradient(135deg,#0a0c10,#e6a856)"></i>
               <i class="sw" style="background:linear-gradient(135deg,#070d18,#60a5fa)"></i>
@@ -167,9 +161,13 @@ def generate_preview(out_webp):
           <div class="mem" style="margin-left:0;"><span class="av">你</span><span>访客</span></div>
           <div class="kicker" style="margin-top:8px;">快捷工具</div>
           <div class="ch" style="font-size:9.5px;">复制邀请链接</div>
-          <div class="ch" style="font-size:9.5px;background:rgba(15,23,42,0.03);">应用库 / 插件</div>
+          <div class="ch" style="font-size:9.5px;background:rgba(15,23,42,0.03);">插件功能</div>
         </div>
-        <div class="ch" style="margin:0;font-size:9px;display:flex;justify-content:space-between;background:rgba(37,99,235,0.08);color:#2563eb;"><span>语音已连接</span><span>18 ms</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div class="ch" style="margin:0;font-size:9px;background:rgba(37,99,235,0.08);color:#2563eb;">● 晴空浮岛</div>
+          <div class="dr2"><div class="dk" style="font-size:8.5px;">皮肤</div><div class="dk" style="font-size:8.5px;">ZH</div></div>
+          <div class="ch" style="margin:0;font-size:9px;display:flex;justify-content:space-between;background:rgba(15,23,42,0.04);color:#141a26;"><span>语音状态</span><span>18 ms</span></div>
+        </div>
       </aside>
     </body></html>'''
 

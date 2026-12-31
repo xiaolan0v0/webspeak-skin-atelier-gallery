@@ -17,7 +17,7 @@
 
 [data-ws-plugin-part="atelier-voice.left-dock-row"] {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 6px;
   align-items: stretch;
 }
@@ -33,7 +33,7 @@
 }
 
 [data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.microphone"] {
-  grid-column: 1 / span 2;
+  grid-column: 1 / span 4;
   grid-row: 1;
   position: relative;
   flex: none !important;
@@ -42,7 +42,7 @@
 }
 
 [data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-part="voice.audio-dock.output"] {
-  grid-column: 3 / span 2;
+  grid-column: 5 / span 4;
   grid-row: 1;
   position: relative;
   flex: none !important;
@@ -69,7 +69,7 @@
 }
 
 [data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.dock-audio-button:not(.accompaniment-toggle) {
-  grid-column: 5 / span 2;
+  grid-column: 9 / span 4;
   grid-row: 1;
   width: 100%;
   height: 36px;
@@ -79,10 +79,10 @@
 }
 
 [data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle {
-  grid-column: 1 / span 3;
+  grid-column: 1 / span 7;
   grid-row: 2;
   width: 100%;
-  height: 34px;
+  height: 36px;
   padding: 0 8px;
   display: inline-flex;
   align-items: center;
@@ -91,6 +91,43 @@
   font-size: var(--skin-text-sm);
   font-weight: 600;
   white-space: nowrap;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.disconnect-control"] {
+  grid-column: 8 / span 5;
+  grid-row: 2;
+  min-width: 0;
+  display: flex;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.disconnect-control"] .ws-plugin-disconnect-control {
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--skin-radius-sm);
+  border: 1px solid var(--skin-danger-border);
+  background: var(--skin-danger-soft);
+  color: var(--skin-danger-ink);
+  font-family: var(--skin-font-sans);
+  font-size: var(--skin-text-sm);
+  font-weight: 700;
+  box-shadow: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.disconnect-control"] .ws-plugin-disconnect-control:hover:not(:disabled),
+[data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.disconnect-control"] .ws-plugin-disconnect-control:focus-visible:not(:disabled) {
+  background: var(--skin-danger-ink);
+  border-color: var(--skin-danger-ink);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 [data-ws-plugin-part="atelier-voice.left-dock"] .desktop-audio-dock-actions > button.accompaniment-toggle::after {
@@ -135,7 +172,7 @@
 }
 
 [data-ws-plugin-part="atelier-voice.screen-share-start"] {
-  grid-column: 4 / span 3;
+  grid-column: 7 / span 6;
   grid-row: 2;
   width: 100%;
   min-width: 0;
@@ -147,18 +184,27 @@
   display: none !important;
 }
 
-[data-ws-plugin-part="atelier-voice.shell"]:not(:has([data-ws-plugin-part="atelier-voice.right-rail-collapsed"])) [data-ws-plugin-part="atelier-voice.left-dock-row"]:not(:has([data-ws-plugin-part="atelier-voice.screen-share-stop"])) .desktop-audio-dock-actions > button.accompaniment-toggle {
+/* When right rail is collapsed OR actively sharing screen: Row 2 = 共享伴奏 | 共享/停止屏幕, Row 3 = 退出 */
+[data-ws-plugin-part="atelier-voice.shell"]:has([data-ws-plugin-part="atelier-voice.right-rail-collapsed"]) [data-ws-plugin-part="atelier-voice.left-dock-row"] .desktop-audio-dock-actions > button.accompaniment-toggle,
+[data-ws-plugin-part="atelier-voice.left-dock-row"]:has([data-ws-plugin-part="atelier-voice.screen-share-stop"]) .desktop-audio-dock-actions > button.accompaniment-toggle {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+}
+
+[data-ws-plugin-part="atelier-voice.shell"]:has([data-ws-plugin-part="atelier-voice.right-rail-collapsed"]) [data-ws-plugin-part="atelier-voice.left-dock-row"] [data-ws-plugin-part="atelier-voice.disconnect-control"],
+[data-ws-plugin-part="atelier-voice.left-dock-row"]:has([data-ws-plugin-part="atelier-voice.screen-share-stop"]) [data-ws-plugin-part="atelier-voice.disconnect-control"] {
   grid-column: 1 / -1;
+  grid-row: 3;
 }
 
 [data-ws-plugin-part="atelier-voice.screen-share-start"] button,
 [data-ws-plugin-part="atelier-voice.left-dock"] [data-ws-plugin-part="atelier-voice.screen-share-stop"] {
-  grid-column: 4 / span 3;
+  grid-column: 7 / span 6;
   grid-row: 2;
   width: 100%;
   min-width: 0;
-  min-height: 34px;
-  height: 34px;
+  min-height: 36px;
+  height: 36px;
   padding: 0 8px;
   display: inline-flex;
   align-items: center;

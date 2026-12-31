@@ -32,7 +32,9 @@
         "quickToolsLabel": "快捷工具",
         "toggleRightRailLabel": "展开或收起右侧语音栏",
         "closeRightRailLabel": "收起右侧栏",
-        "inviteButtonLabel": "复制邀请链接"
+        "inviteButtonLabel": "复制邀请链接",
+        "stageVoice": "聊天",
+        "appearanceLabel": "外观与语言"
       }
     },
     "en": {
@@ -66,7 +68,9 @@
         "quickToolsLabel": "Quick tools",
         "toggleRightRailLabel": "Toggle right voice panel",
         "closeRightRailLabel": "Collapse panel",
-        "inviteButtonLabel": "Copy invite link"
+        "inviteButtonLabel": "Copy invite link",
+        "stageVoice": "Chat",
+        "appearanceLabel": "Appearance & Language"
       }
     }
   }
